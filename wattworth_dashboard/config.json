@@ -1,6 +1,6 @@
 {
   "name": "WattWorth 热水管理",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "slug": "wattworth_dashboard",
   "description": "将现有 WattWorth 页面封装成 HA 应用，保留热水实体、自动化和费率设置。",
   "arch": [
