@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+
+<html lang="en" data-watt-worth-mode="preview"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<title>Watt Worth · Hot Water</title>
+<link rel="stylesheet" href="assets/fonts-0.css">
+<link rel="stylesheet" href="assets/fonts-1.css">
+<link rel="stylesheet" href="assets/fonts-2.css">
+<script src="assets/tailwind-runtime.js?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#005049",
+            "primary-fixed-dim": "#7bd6c9",
+            "on-surface": "#1a1c1f",
+            "on-primary-container": "#f4fffc",
+            "inverse-surface": "#2f3034",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-container": "#1a8277",
+            "surface-container-low": "#f4f3f8",
+            "primary-fixed": "#97f3e5",
+            "on-primary-fixed": "#00201d",
+            "secondary-container": "#a595ff",
+            "surface-dim": "#dad9de",
+            "surface-bright": "#faf9fe",
+            "on-surface-variant": "#3e4947",
+            "on-tertiary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#47359a",
+            "tertiary-fixed-dim": "#ffb95d",
+            "error": "#ba1a1a",
+            "secondary": "#5f4eb4",
+            "surface-container": "#eeedf2",
+            "surface-container-high": "#e8e7ec",
+            "background": "#faf9fe",
+            "primary": "#00685f",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline-variant": "#bdc9c6",
+            "secondary-fixed": "#e6deff",
+            "on-secondary-container": "#3a258c",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface": "#faf9fe",
+            "surface-variant": "#e3e2e7",
+            "tertiary-fixed": "#ffddb7",
+            "secondary-fixed-dim": "#c9beff",
+            "outline": "#6e7977",
+            "on-secondary-fixed": "#1b0063",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#f1f0f5",
+            "on-background": "#1a1c1f",
+            "surface-tint": "#006a61",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#7bd6c9",
+            "surface-container-highest": "#e3e2e7",
+            "tertiary-container": "#a26804",
+            "tertiary": "#825100"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "data-display-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "data-mono-md": ["JetBrains Mono"],
+            "headline-md": ["Plus Jakarta Sans"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base{
+      html,body{width:100%;margin:0;padding:0;}
+      body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}
+      .pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}
+      .pt-safe{padding-top:env(safe-area-inset-top,0px);}
+      main>:first-child{margin-top:0!important;}
+      main>:last-child{margin-bottom:0!important;}
+    }
+    ::-webkit-scrollbar{display:none;}
+
+    /* Cartoon Tank & Element Animations */
+    @keyframes bubble-rise {
+      0% { transform: translateY(18px) scale(0.6); opacity: 0; }
+      25% { opacity: 0.9; }
+      85% { opacity: 0.85; transform: translateY(-38px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-46px) scale(1.3); }
+    }
+    @keyframes steam-rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      50% { opacity: 0.65; transform: translateY(-12px) scale(1.1); }
+      100% { transform: translateY(-24px) scale(1.4); opacity: 0; }
+    }
+    @keyframes coil-pulse {
+      0%, 100% { filter: drop-shadow(0 0 5px #ff3b30) drop-shadow(0 0 14px rgba(255,107,53,0.8)); }
+      50% { filter: drop-shadow(0 0 10px #ff6b35) drop-shadow(0 0 20px rgba(255,59,48,1)); }
+    }
+    @keyframes wave-sway {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+    .bubble-anim-1 { animation: bubble-rise 1.4s infinite ease-in; }
+    .bubble-anim-2 { animation: bubble-rise 1.1s infinite ease-in 0.35s; }
+    .bubble-anim-3 { animation: bubble-rise 1.6s infinite ease-in 0.7s; }
+    .bubble-anim-4 { animation: bubble-rise 1.3s infinite ease-in 0.15s; }
+    .bubble-anim-5 { animation: bubble-rise 0.95s infinite ease-in 0.5s; }
+    .steam-anim-1 { animation: steam-rise 2s infinite ease-out; }
+    .steam-anim-2 { animation: steam-rise 2.2s infinite ease-out 0.9s; }
+    .steam-anim-3 { animation: steam-rise 1.8s infinite ease-out 0.45s; }
+    .coil-glow { animation: coil-pulse 1.1s ease-in-out infinite; }
+    .wave-move { animation: wave-sway 2.4s ease-in-out infinite; }
+
+    /* Timeline Slot Click Indicator */
+    .tariff-slot-btn {
+      position: relative;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tariff-slot-btn:hover {
+      filter: brightness(1.12);
+      transform: scaleY(1.1);
+      z-index: 5;
+    }
+    .tariff-slot-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+<style id="watt-worth-return-style">
+.ww-return-description{margin:6px 0 16px;color:#3e4947;font-size:13px;line-height:1.5}
+#kinetic-return-link{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;width:100%;padding:12px 18px;border-radius:14px;background:#00685f;color:#fff;font-size:14px;font-weight:700;text-decoration:none;transition:opacity .15s}
+#kinetic-return-link:hover{opacity:.9}
+#kinetic-return-link:focus-visible{outline:3px solid #5f4eb4;outline-offset:3px}
+</style>
+<meta name="watt-worth-build" content="20261127-live-temperature1">
+<script>if(window.self!==window.top)document.documentElement.classList.add('ww-embedded');</script>
+<style id="ww-header-spacing">
+/* Let the header reserve its own height; HA App supplies its outer safe area. */
+body > header[class]{position:sticky;top:0;flex-shrink:0}
+body > main[class]{padding-top:12px}
+html.ww-embedded body > header[class]{padding-top:0}
+</style>
+<style id="ww-tariff-settings-style">
+.ww-tariff-card{background:#fff;padding:20px;border:1px solid #e4e4e8;border-radius:18px;color:#172523;box-shadow:0 1px 3px #00000008;min-width:0}
+.ww-tariff-card h2{font-size:20px;font-weight:700;margin:0 0 12px}.ww-tariff-card h3{font-weight:700;margin:24px 0 8px}.ww-tariff-card p{font-size:12px;line-height:1.6;color:#52615f;margin:10px 0}
+#ww-current-price{font-size:32px;margin-top:10px}#ww-current-band{color:#00685f;font-weight:700;font-size:13px}
+.ww-tariff-caption,.ww-axis,.ww-period-line{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}.ww-tariff-caption{margin:20px 0 8px}.ww-axis{margin-top:6px;color:#52615f;font-family:monospace;font-size:10px}
+#ww-tariff-bar{position:relative;display:flex;overflow:hidden;border-radius:9px}
+#ww-tariff-now{position:absolute;top:0;bottom:0;width:2px;background:#172523;box-shadow:0 0 0 1px #fff;transform:translateX(-50%);pointer-events:none;z-index:2}.ww-period-line{padding:10px 0;border-bottom:1px solid #eee}.ww-period-line b{white-space:nowrap}
+.ww-tariff-card button{padding:9px 12px;border-radius:10px;border:1px solid #ccd6d4;font-size:12px;background:#eef4f3;cursor:pointer}.ww-tariff-card button:disabled{opacity:.45;cursor:default}
+.ww-tariff-card input,.ww-tariff-card select{min-width:0;width:100%;padding:10px 6px;border:1px solid #c9d4d2;border-radius:8px;background:#f7f9f9;font:inherit;font-size:13px;color:#172523}
+.ww-tariff-card table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.ww-tariff-card th{padding:8px 4px;text-align:left}.ww-tariff-card td{padding:6px 4px}.ww-tariff-card td input{max-width:140px}.ww-tariff-card :focus-visible{outline:2px solid #00685f;outline-offset:2px}
+.ww-period-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) 28px;gap:6px;margin:8px 0}.ww-period-edit button{padding:0}.ww-month{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;font-size:13px;margin:8px 0}
+.ww-tariff-actions{display:flex;flex-wrap:wrap;gap:8px}#ww-tariff-save{background:#00685f;color:white}#ww-rate-message{padding:12px;background:#eef4f3;border-radius:10px}
+</style><style id="ww-cylinder-layout">
+#tank-diagram-container{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px}
+#tank-diagram-container > div{grid-column:auto;min-width:0}
+#ww-cylinder-metrics{gap:12px;font-size:13px}
+#ww-cylinder-metrics > div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+#ww-cylinder-metrics > div > :first-child{min-width:0;font-size:12px;line-height:1.45}
+#ww-cylinder-metrics > div > :last-child{min-width:0;text-align:right}
+#ww-measured-current,#wattage-val,#heating-status-label{white-space:nowrap;display:inline-block;font-variant-numeric:tabular-nums}
+#metric-schedule-val{font-size:12px;line-height:1.4}
+#heating-status-pill{white-space:nowrap;font-size:12px}
+#wattage-strip > div{display:flex;align-items:center;gap:4px}
+@media(min-width:640px){#tank-diagram-container{grid-template-columns:120px minmax(0,1fr);padding:18px;gap:24px}#ww-cylinder-metrics > div{font-size:14px}}
+@media(max-width:359px){#tank-diagram-container{grid-template-columns:minmax(0,1fr)}#ww-cylinder-metrics{width:100%}}
+</style><style id="ww-cylinder-header-align">
+#ww-cylinder-header{align-items:center;gap:8px}
+#ww-cylinder-header > :first-child{align-items:center;min-width:0}
+#ww-cylinder-header #tank-avatar-box,#ww-cylinder-header #header-status-dot{flex-shrink:0}
+#ww-cylinder-header #header-status-dot{width:7px;height:7px}
+#ww-cylinder-header #tank-avatar-box{width:32px;height:36px}
+#cylinder-toggle-group{align-self:center}
+</style><style id="ww-cylinder-title-two-lines">
+#ww-cylinder-title{flex:none;font-size:15px;line-height:1.45}
+#ww-cylinder-title > span{display:block;white-space:nowrap}
+#ww-cylinder-header > :first-child{flex:none;gap:8px}
+#cylinder-toggle-group{flex:1;min-width:0;gap:2px}
+#cylinder-toggle-group > button{flex:1;min-width:0;padding:7px 6px;gap:4px;justify-content:center;font-size:13px}
+#ww-cylinder-header #header-status-dot{width:5px;height:5px}
+@media(max-width:359px){#ww-cylinder-title{font-size:13px}#ww-cylinder-header > :first-child{gap:5px}#ww-cylinder-header #tank-avatar-box{width:26px}#cylinder-toggle-group > button{font-size:12px;padding:7px 3px}}
+@media(min-width:640px){#cylinder-toggle-group{flex:0 0 auto}#cylinder-toggle-group > button{padding:8px 16px;font-size:14px}#ww-cylinder-title{font-size:16px}}
+</style><style id="ww-desktop-dashboard-grid">
+@media(min-width:1024px){
+  :is(#view-dashboard,#view-history,#view-rates,#view-settings):not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  :is(#view-dashboard,#view-history,#view-rates,#view-settings) > *{min-width:0;margin:0;grid-column:auto}
+  #view-dashboard > #ww-dispatch-grid{display:contents}
+  #ww-dispatch-grid > *{min-width:0}
+}
+</style><style id="ww-today-energy-style">
+#ww-today-energy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #d5e7e2;border-radius:14px;background:#eff8f5;color:#00685f;min-width:0}
+.ww-today-energy-label{font-size:15px;font-weight:700;line-height:1.4}
+#ww-today-energy-status{font-size:10px;line-height:1.5;color:#52615f;margin:4px 0 0}
+#ww-today-energy-status:empty{display:none}
+.ww-today-energy-reading{display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+#ww-today-energy-value{font-size:28px;line-height:1.2;font-weight:800}.ww-today-energy-reading > span{font-size:12px}
+@media(max-width:359px){#ww-today-energy{padding:12px;gap:8px}#ww-today-energy-value{font-size:24px}}
+</style><style id="ww-tariff-color-legend">
+#ww-tariff-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;color:#52615f;font-size:12px;line-height:1.5}
+.ww-legend-item{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.ww-legend-swatch{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+.ww-legend-item b{font-weight:600;white-space:nowrap}
+.ww-tariff-card > .ww-tariff-caption:first-child{margin-top:0}
+</style><style id="ww-inline-cylinder-tariff">
+#ww-cylinder-tariff{padding:12px 14px;border-radius:12px;box-shadow:none;flex:none;width:100%;height:auto;min-height:0;align-self:stretch}
+#ww-cylinder-tariff .ww-tariff-caption{margin:0 0 8px;font-size:11px;gap:8px}
+#ww-cylinder-tariff .ww-tariff-caption button{padding:7px 10px;font-size:11px}
+#ww-cylinder-tariff #ww-tariff-legend{margin-top:10px;gap:7px 12px;font-size:11px}
+#ww-cylinder-tariff #ww-tariff-bar button{border-radius:0}
+@media(max-width:359px){#ww-cylinder-tariff{padding:10px}}
+</style><style id="ww-inline-cylinder-savings">
+#ww-cylinder-savings{padding:14px;border-radius:12px;box-shadow:none;flex:none;width:100%;height:auto;min-height:0;gap:12px;align-self:stretch}
+#ww-cylinder-savings > .grid{gap:10px}
+#ww-cylinder-savings > .grid > div{padding:10px}
+#ww-cylinder-savings .text-\[28px\]{font-size:24px}
+@media(max-width:359px){#ww-cylinder-savings{padding:10px}#ww-cylinder-savings > .grid{gap:8px}}
+</style><style id="ww-recorded-savings-style">
+#ww-cylinder-savings{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #dfe6e4;color:#172523}
+.ww-savings-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.ww-savings-heading h3{font-size:14px;font-weight:700}.ww-savings-heading p{font-size:11px;color:#52615f;margin:4px 0 0;line-height:1.5}
+
+.ww-savings-main{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ww-savings-main strong{font-size:30px;color:#00685f;line-height:1.2;font-weight:800}.ww-savings-main > span{font-size:12px;color:#52615f}
+.ww-savings-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ww-savings-comparison > div{display:flex;flex-direction:column;gap:5px;background:#f4f5f6;padding:10px;border-radius:10px}.ww-savings-comparison span{font-size:11px;color:#52615f}.ww-savings-comparison b{font-size:20px;font-weight:700;white-space:nowrap}
+.ww-savings-totals{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:11px;color:#52615f}.ww-savings-totals b{white-space:nowrap;color:#172523}
+#ww-savings-note{font-size:10px;line-height:1.6;color:#52615f;margin:0}
+@media(max-width:359px){.ww-savings-heading{align-items:flex-start;flex-wrap:wrap}}
+</style><style id="ww-savings-projection-style">
+#ww-savings-projections{border-top:1px solid #e3e9e6;padding-top:14px;margin-top:2px;min-width:0}
+.ww-projection-heading{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:10px;font-size:11px;color:#52615f}.ww-projection-heading h4{font-size:12px;font-weight:700;color:#172523}.ww-projection-heading b{white-space:nowrap;color:#00685f}
+.ww-projection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ww-projection-grid > div{display:flex;flex-direction:column;gap:7px;background:#eff8f5;border-radius:10px;padding:10px;min-width:0}.ww-projection-grid span{font-size:10px;color:#52615f;line-height:1.4}.ww-projection-grid strong{font-size:20px;font-weight:700;color:#00685f;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ww-projection-note{font-size:10px;line-height:1.6;color:#52615f;margin:10px 0 0}
+@media(max-width:600px){.ww-projection-grid{grid-template-columns:minmax(0,1fr)}.ww-projection-grid > div{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.ww-projection-grid span{font-size:11px}}
+</style><style id="ww-savings-header-amount">
+#ww-cylinder-savings > .ww-savings-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.ww-savings-title{min-width:0}
+#ww-cylinder-savings .ww-savings-main{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex-wrap:nowrap;margin:0;min-width:0}
+#ww-cylinder-savings .ww-savings-main strong{white-space:nowrap;font-size:30px;line-height:1.15}
+#ww-cylinder-savings .ww-savings-main > span{white-space:nowrap;font-size:10px}
+@media(max-width:359px){#ww-cylinder-savings > .ww-savings-heading{gap:8px}.ww-savings-heading h3{font-size:13px}#ww-cylinder-savings .ww-savings-main strong{font-size:26px}}
+</style><style id="ww-estimate-notes-style">
+#ww-estimate-notes{scroll-margin-top:80px}
+#ww-estimate-notes .ww-estimate-disclaimer{padding:12px;background:#eff8f5;border-radius:10px;font-size:13px;font-weight:600;color:#00685f;line-height:1.6}
+#ww-estimate-notes .ww-estimate-table{table-layout:auto;width:100%;border-collapse:collapse;font-size:12px}
+#ww-estimate-notes .ww-estimate-table th,#ww-estimate-notes .ww-estimate-table td{vertical-align:top;padding:12px 8px;border-bottom:1px solid #e4e9e7;line-height:1.65;text-align:left;overflow-wrap:anywhere}
+#ww-estimate-notes .ww-estimate-table th{width:29%;font-weight:700;color:#172523}#ww-estimate-notes .ww-estimate-table td{color:#52615f}
+.ww-estimate-link{display:inline-block;margin-top:5px;font-size:11px;color:#00685f;text-decoration:underline;background:transparent;border:0;padding:0;text-align:left;cursor:pointer}
+@media(max-width:600px){#ww-estimate-notes .ww-estimate-table,#ww-estimate-notes tbody,#ww-estimate-notes tr,#ww-estimate-notes th,#ww-estimate-notes td{display:block;width:100%}#ww-estimate-notes .ww-estimate-table th{width:100%;padding-bottom:3px;border:0}#ww-estimate-notes .ww-estimate-table td{padding-top:0}}
+</style><style id="ww-mobile-edge-spacing">
+@media(max-width:767px){
+ body > main[class]{padding-left:8px;padding-right:8px;padding-top:8px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ body > header > div{padding-left:8px;padding-right:8px}
+ #cylinder-card{padding:12px;gap:12px}
+ #view-dashboard,#view-history,#view-rates,#view-settings{gap:12px}
+ html.ww-embedded body > nav[class]{padding-bottom:0}
+ html.ww-embedded body > main[class]{padding-bottom:76px}
+}
+</style><style id="ww-history-header-rows">
+.ww-history-header{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.ww-history-titles{display:flex;align-items:baseline;gap:10px;white-space:nowrap;min-width:0}
+.ww-history-titles h2{margin:0}
+#ww-history-periods{align-self:flex-start;flex-shrink:0}
+@media(max-width:359px){.ww-history-titles{gap:8px}.ww-history-titles > span{font-size:10px}.ww-history-titles > h2{font-size:18px}}
+</style><style id="ww-history-tabs-full-width">
+#ww-history-periods{display:flex;width:100%;align-self:stretch}
+#ww-history-periods > button{flex:1;min-width:0;text-align:center}
+</style><style id="ww-live-update-style">
+#ww-update-ready{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #c7ded7;border-radius:12px;background:#f0faf7;color:#174b40;box-shadow:0 4px 20px #0002;font:12px/1.5 sans-serif}
+#ww-update-ready button{border:0;border-radius:8px;padding:9px 12px;background:#00685f;color:#fff;font:inherit;white-space:nowrap;cursor:pointer}
+html.ww-embedded #ww-update-ready{bottom:76px}
+</style><style id="ww-recorded-history-style">
+#ww-history-periods{display:flex;width:100%;padding:3px;gap:3px;border-radius:18px;background:#f0eff4}
+#ww-history-periods > button{flex:1;min-width:0;padding:7px 6px;border:0;border-radius:15px;background:transparent;color:#52615f;font-size:12px;text-align:center}
+#ww-history-periods > button.on{background:#5f4eb4;color:#fff;font-weight:700}
+.ww-history-date-nav{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:6px;background:#f4f3f8;border-radius:12px;padding:7px;margin:16px 0;text-align:center;font-size:13px}
+.ww-history-date-nav button{border:0;background:transparent;padding:4px;font-size:22px;line-height:1}.ww-history-date-nav strong{font-weight:700}
+.ww-history-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}.ww-history-metrics > div{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:#f4f3f8;min-width:0}.ww-history-metrics > div:last-child{background:#e8f8f3;color:#00685f}.ww-history-metrics span{font-size:10px;color:#52615f}.ww-history-metrics strong{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.ww-history-chart-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}.ww-history-chart-heading h3{font-size:14px;font-weight:700}.ww-history-colors{display:flex;gap:8px;font-size:10px;color:#52615f}.ww-history-colors > span{display:inline-flex;align-items:center;gap:4px}.ww-history-colors i{display:inline-block;width:8px;height:8px;border-radius:2px}
+#ww-history-bars{height:188px;display:flex;align-items:stretch;gap:3px;border-bottom:1px solid #e4e9e7;padding-top:10px}
+.ww-history-column{display:flex;flex-direction:column;flex:1;min-width:0;gap:5px}.ww-tariff-card .ww-history-bar{display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:flex-start;flex:1;width:100%;min-height:0;padding:0;border:0;border-bottom:1px solid #cfd9d6;border-radius:3px 3px 0 0;background:transparent;overflow:hidden;cursor:pointer}.ww-history-bar > span{display:block;flex-shrink:0;width:100%}.ww-history-bar:hover{filter:brightness(.9)}.ww-history-tick{height:15px;font-size:9px;line-height:15px;text-align:center;white-space:nowrap;color:#52615f}
+.ww-history-loading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:11px;color:#52615f;line-height:1.5}
+.ww-history-table-scroll{max-height:430px;overflow:auto}.ww-tariff-card .ww-history-table{width:100%;table-layout:auto;border-collapse:collapse;font-size:11px}.ww-tariff-card .ww-history-table th,.ww-tariff-card .ww-history-table td{padding:10px 6px;border-bottom:1px solid #e6ece9;text-align:right;white-space:nowrap}.ww-tariff-card .ww-history-table th:first-child{text-align:left}.ww-history-table thead{position:sticky;top:0;background:#fff}.ww-history-table tr.selected{background:#e8f8f3}
+@media(max-width:600px){.ww-history-overview{padding:14px}.ww-history-metrics strong{font-size:15px}.ww-history-metrics > div{padding:8px}.ww-history-metrics span{font-size:9px}#ww-history-bars{gap:2px}.ww-history-tick{font-size:8px}.ww-history-date-nav{font-size:12px}.ww-history-table-scroll{max-height:360px}.ww-tariff-card .ww-history-table{font-size:10px}}
+</style><style id="ww-language-style">
+#ww-language-switch{display:flex;gap:8px;margin:12px 0}#ww-language-switch > button{flex:1;padding:11px 12px;font-size:14px;border-radius:12px}#ww-language-switch > button.on{background:#00685f;color:#fff;font-weight:700;border-color:#00685f}
+html[lang="zh-CN"] body{font-family:"Plus Jakarta Sans","PingFang SC","Microsoft YaHei",sans-serif}
+html[lang="zh-CN"] #ww-cylinder-title > span{display:inline}
+html[lang="zh-CN"] .ww-history-titles > span{font-size:11px}
+.ww-history-tick{overflow:hidden}
+</style><script>
+(() => {
+ const ENTITY='sensor.wifizhi_neng_ji_liang_hw_total_energy',STEP=300000;
+ const cache=new Map(),pending=new Map();
+ function stamp(v){return typeof v==='number'?(v<1e12?v*1000:v):Date.parse(v);}
+ function normalize(rows,start,end){
+  const unique=new Map();
+  for(const row of Array.isArray(rows)?rows:[]){const t=stamp(row.start),stop=row.end==null?t+STEP:stamp(row.end);if(t>=+start&&t<+end&&stop>t&&stop-t<=STEP&&typeof row.change==='number'&&Number.isFinite(row.change)&&row.change>=0)unique.set(t,{...row,start:t,end:stop});}
+  return [...unique.values()].sort((a,b)=>a.start-b.start);
+ }
+ function hass(){let w=window;for(let i=0;i<5;i++){try{const h=w.document.querySelector('home-assistant')?.hass;if(h?.callWS)return h;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ async function read(start,end,force=false){
+  const a=new Date(start),b=new Date(Math.floor(+end/STEP)*STEP),key=a.toISOString()+':'+b.toISOString();
+  if(+b<=+a)return {[ENTITY]:[]};
+  if(pending.has(key))return pending.get(key);
+  const cached=cache.get(key);if(!force&&cached&&Date.now()-cached.time<STEP)return cached.data;
+  const h=hass();if(!h||h.connection?.connected===false)throw Error('Home Assistant is disconnected.');
+  let timer;
+  const task=new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(Error('Statistics request timed out.')),20000);Promise.resolve().then(()=>h.callWS({type:'recorder/statistics_during_period',start_time:a.toISOString(),end_time:b.toISOString(),statistic_ids:[ENTITY],period:'5minute',types:['change'],units:{energy:'kWh'}})).then(resolve,reject);})
+   .then(response=>{if(!Array.isArray(response?.[ENTITY]))throw Error('No recorded data');const data={[ENTITY]:normalize(response[ENTITY],a,b)};cache.set(key,{time:Date.now(),data});if(cache.size>12)cache.delete(cache.keys().next().value);return data;})
+   .finally(()=>{clearTimeout(timer);pending.delete(key);});
+  pending.set(key,task);return task;
+ }
+
+ function accountingPeriods(profile){
+  const periods=profile.periods.map(p=>p.slice()).sort((a,b)=>a[0]-b[0]),adjusted=[];
+  for(let i=0;i<periods.length;i++){
+   const row=periods[i];if(row[2]!==2){adjusted.push(row);continue;}
+   let previous=(i+periods.length-1)%periods.length,elapsed=0,walked=0;
+   while(periods[previous][2]===2&&walked<periods.length){elapsed+=periods[previous][1]-periods[previous][0];previous=(previous+periods.length-1)%periods.length;walked++;}
+   const grace=walked===periods.length?0:Math.min(row[1]-row[0],Math.max(0,15-elapsed));
+   if(grace>0)adjusted.push([row[0],row[0]+grace,periods[previous][2],periods[previous][3]]);
+   if(row[0]+grace<row[1])adjusted.push([row[0]+grace,row[1],row[2],row[3]]);
+  }
+  return adjusted;
+ }
+ function ledger(rows,start,end,zone,profile){
+  if(!Array.isArray(rows)||!Array.isArray(profile?.periods)||!profile.periods.length)return null;
+  const records=normalize(rows,start,end);if(!records.length)return null;
+  const peaks=profile.periods.filter(p=>p[2]===2).map(p=>p[3]),benchmark=Math.max(...(peaks.length?peaks:profile.periods.map(p=>p[3])));
+  if(!Number.isFinite(benchmark))return null;
+  const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  const periods=accountingPeriods(profile);
+  const segments=[];let kwh=0,cost=0,peakKwh=0;
+  for(const row of records){let cursor=row.start;const stop=Math.min(row.end,+end),duration=row.end-row.start;
+   while(cursor<stop){
+    const p=Object.fromEntries(formatter.formatToParts(new Date(cursor)).map(x=>[x.type,x.value])),minute=+p.hour*60+(+p.minute)+(+p.second)/60;
+    const rate=periods.find(r=>r[0]<=minute&&minute<r[1]);if(!rate||!Number.isFinite(rate[3]))return null;
+    const step=Math.min(stop-cursor,(rate[1]-minute)*60000,(60-(+p.minute)-(+p.second)/60)*60000);if(!(step>0))return null;
+    const energy=row.change*step/duration,charge=energy*rate[3]/100;
+    segments.push({time:cursor,year:+p.year,month:+p.month,day:+p.day,hour:+p.hour,tier:rate[2],kwh:energy,cost:charge,saved:energy*benchmark/100-charge});
+    kwh+=energy;cost+=charge;if(rate[2]===2)peakKwh+=energy;cursor+=step;
+   }
+  }
+  const baseline=kwh*benchmark/100;
+  return {segments,records:records.length,totals:{kwh,cost,baseline,saved:baseline-cost,peakShare:kwh>0?peakKwh/kwh*100:0,benchmark,peakBenchmark:!!peaks.length}};
+ }
+ window.WW_FIVE_MINUTE={read,normalize,cutoff:()=>new Date(Math.floor(Date.now()/STEP)*STEP)};
+ window.WW_ENERGY_COST={accountingPeriods,peakGraceMinutes:15,ledger,calculate:(...args)=>ledger(...args)?.totals||null};
+})();
+
+</script>
+<style>
+#ww-tier-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.ww-tier-price{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;align-items:center;padding:12px;border:1px solid #d2dedd;border-radius:12px;background:#f7faf9;min-width:0}
+.ww-tier-price .ww-legend-swatch{width:12px;height:12px;border-radius:3px}
+.ww-tier-price-value{grid-column:1/-1;display:flex;gap:6px;align-items:center;min-width:0}
+.ww-tier-price-value input{width:100%;min-width:0!important}.ww-tier-price-value span{font-size:12px;white-space:nowrap}
+#ww-tier-price-note:empty{display:none}.ww-period-edit input,.ww-period-edit select{min-width:0;width:100%}
+@media(max-width:600px){#ww-tier-prices{grid-template-columns:1fr}.ww-tier-price{grid-template-columns:12px minmax(0,1fr) minmax(120px,1.3fr);padding:10px}.ww-tier-price-value{grid-column:auto}}
+</style><style>.ww-period-headings{margin-bottom:0;font-size:12px;color:#526361}.ww-period-headings>span{padding-left:8px;min-width:0}</style><style>
+.ww-account-user{display:flex;align-items:center;gap:10px;margin:14px 0;overflow-wrap:anywhere}.ww-account-user>span{font-size:30px;color:#00685f}
+.ww-account-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.ww-account-actions button{width:100%;min-width:0;min-height:44px;font:inherit;white-space:normal}.ww-account-actions #ww-account-password{grid-column:1/-1}.ww-account-actions button:disabled{opacity:.5;cursor:default}
+#ww-account-confirm{box-sizing:border-box;width:calc(100% - 32px);max-width:430px;padding:24px;border:1px solid #d5e2df;border-radius:18px;color:#172523;background:#fff}#ww-account-confirm::backdrop{background:#0006}#ww-account-confirm h2{font-size:18px;font-weight:700}#ww-account-confirm p{margin:16px 0;font-size:14px;line-height:1.6}.ww-account-dialog-actions{display:flex;justify-content:flex-end;gap:10px}.ww-account-dialog-actions button{padding:10px 18px;border:1px solid #ccd9d7;border-radius:10px;background:#f0f6f4;font:inherit}#ww-account-proceed{background:#00685f;color:white}
+</style><style>
+#ww-login-screen{display:none;min-height:100dvh;box-sizing:border-box;padding:30px 18px;background:#f8faf9;align-items:center;justify-content:center;color:#172523}
+html.ww-session-locked body>:not(#ww-login-screen):not(script):not(style){display:none!important}html.ww-session-locked #ww-login-screen{display:flex}
+.ww-login-card{box-sizing:border-box;width:100%;max-width:420px;padding:28px;background:#fff;border:1px solid #d9e4e0;border-radius:20px;box-shadow:0 6px 25px #164c3910}.ww-login-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:22px}.ww-login-brand>span{display:grid;place-items:center;background:#00685f;color:white;border-radius:12px;width:44px;height:44px;font-size:32px}
+#ww-login-title,#ww-password-title{font-size:22px;font-weight:700;margin-bottom:10px}
+#ww-login-screen p,#ww-password-dialog p{font-size:13px;line-height:1.65;margin:12px 0;color:#526361}
+#ww-login-screen label,#ww-password-dialog label{display:flex;flex-direction:column;gap:7px;margin:16px 0;font-size:14px}
+#ww-login-screen input,#ww-login-screen select,#ww-password-dialog input{box-sizing:border-box;min-width:0;width:100%;padding:12px;border:1px solid #b8ceca;border-radius:10px;background:#f8faf9;font-size:16px;color:#172523}
+#ww-login-submit,#ww-password-submit{border:0;background:#00685f;color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;min-height:44px}#ww-login-submit{width:100%}#ww-login-submit:disabled,#ww-password-submit:disabled{opacity:.5}
+#ww-login-retry,#ww-password-cancel{border:1px solid #c7d9d3;background:#eff6f3;color:#00685f;border-radius:10px;padding:10px 16px;margin-top:12px;font-size:14px}
+#ww-password-dialog{box-sizing:border-box;border:1px solid #c7d9d3;border-radius:18px;width:calc(100% - 32px);max-width:430px;padding:24px;max-height:90dvh;overflow:auto}#ww-password-dialog::backdrop{background:#0006}.ww-password-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;align-items:baseline}
+</style><style>#ww-login-recovery{display:flex;flex-direction:column;gap:10px;margin-top:12px}#ww-login-https,#ww-login-parent{box-sizing:border-box;display:block;text-align:center;border:1px solid #c7d9d3;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;text-decoration:none;background:#eff6f3;color:#00685f}#ww-login-https{background:#00685f;color:#fff}#ww-login-recovery [hidden]{display:none!important}</style><style>
+#ww-login-screen .ww-password-field{position:relative;display:block;min-width:0}
+#ww-login-screen .ww-password-field input{box-sizing:border-box;width:100%;padding-right:76px}
+#ww-login-screen .ww-password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;min-width:58px;padding:6px 10px;border:0;border-radius:7px;background:#e5f2ee;color:#00685f;font:inherit;font-size:13px;cursor:pointer}
+#ww-login-screen .ww-password-toggle:focus-visible{outline:2px solid #00685f;outline-offset:1px}
+#ww-login-status[data-error=true]{color:#b42318;background:#fff2f0;border:1px solid #f5c4bd;padding:10px;border-radius:8px}
+</style><style>
+#ww-password-dialog .ww-password-field{position:relative;display:block;min-width:0}
+#ww-password-dialog .ww-password-field input{box-sizing:border-box;width:100%;padding-right:76px}
+#ww-password-dialog .ww-password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;min-width:58px;padding:6px 10px;border:0;border-radius:7px;background:#e5f2ee;color:#00685f;font:inherit;font-size:13px;cursor:pointer}
+#ww-password-dialog .ww-password-toggle:focus-visible{outline:2px solid #00685f;outline-offset:1px}
+</style><style>#ww-password-status[data-reason="mismatch"]{color:#b42318;background:#fff2f0;border:1px solid #f5c4bd;border-radius:8px;padding:10px}#ww-password-repeat[aria-invalid="true"]{border-color:#b42318}</style><style>#ww-password-status[data-reason="success"]{color:#00685f;background:#e5f6ee;border:1px solid #9ed8bb;border-radius:8px;padding:12px;font-weight:600}#ww-password-status[data-reason="error"]{color:#b42318;background:#fff2f0;border:1px solid #f5c4bd;border-radius:8px;padding:10px}</style><style>#ww-password-form[hidden],#ww-password-secure-entry[hidden]{display:none!important}#ww-password-secure-link{display:block;margin:18px 0 10px;background:#00685f;color:#fff;padding:12px;border-radius:9px;font-size:14px;text-align:center;text-decoration:none}#ww-password-secure-cancel{display:block;margin-left:auto;border:1px solid #ccd9d7;border-radius:9px;padding:10px 16px;background:#eff6f3;color:#00685f}</style><style>.ww-night-pause-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}#ww-night-pause-toggle{min-width:92px;min-height:44px;flex-shrink:0;font:inherit;font-weight:600}#ww-night-pause-toggle[aria-checked="true"]{background:#00685f;color:#fff}#ww-night-pause-toggle:disabled{opacity:.5;cursor:default}#ww-night-pause-status{min-height:22px}.ww-pause-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.ww-pause-time-fields label{display:flex;flex-direction:column;gap:7px;font-size:13px}.ww-pause-time-fields input{min-width:0;width:100%;box-sizing:border-box;font-size:16px}#ww-night-pause-save{margin-right:8px}@media(max-width:360px){.ww-night-pause-heading{align-items:flex-start;flex-direction:column}}</style><style>#ww-night-pause-card[hidden]{display:none!important}</style>
+<style id="ww-mobile-app-frame">
+@media(max-width:767px){
+ body>header[class]{background:#e0f0e9;border-bottom:1px solid #b0d0c2;border-radius:0 0 20px 20px;box-shadow:0 4px 14px rgba(17,77,61,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ body>header[class]>div{padding-left:12px;padding-right:12px}
+ body>main[class]{background:#f5f8f6}
+ body>nav[class]{background:#deeee7;border-top:1px solid #a9caba;border-radius:22px 22px 0 0;box-shadow:0 -5px 18px rgba(17,77,61,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ body>nav[class]>div{gap:5px;padding-left:8px;padding-right:8px}
+ body>nav[class] button[id^="tab-btn-"]{flex:1;min-width:0;min-height:48px;padding:5px 3px;border:1px solid transparent;border-radius:14px;color:#446256}
+ body>nav[class] button[id^="tab-btn-"].text-primary{background:#fff;border-color:#b1d3c4;color:#00685f;box-shadow:0 2px 7px rgba(17,77,61,.10)}
+ body>nav[class] button[id^="tab-btn-"]:focus-visible{outline:2px solid #00685f;outline-offset:1px}
+}
+</style>
+<style id="ww-metric-column-alignment">
+#ww-cylinder-metrics>div{box-sizing:border-box;padding-left:28px;padding-right:8px}
+#ww-cylinder-metrics #wattage-strip{position:relative}
+#ww-cylinder-metrics #wattage-icon{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:16px;text-align:center}
+#ww-cylinder-metrics #wattage-strip>:first-child{gap:0}
+</style><style id="ww-mobile-legend-single-row">
+@media(max-width:767px){
+ #ww-cylinder-tariff #ww-tariff-legend{flex-wrap:nowrap;justify-content:space-between;gap:4px;font-size:clamp(9px,2.7vw,11px);line-height:1.5}
+ #ww-cylinder-tariff #ww-tariff-legend .ww-legend-item{flex:0 0 auto;gap:3px;white-space:nowrap}
+ #ww-cylinder-tariff #ww-tariff-legend .ww-legend-swatch{width:8px;height:8px;border-radius:2px}
+ #ww-cylinder-tariff #ww-tariff-legend .ww-legend-unit,#ww-cylinder-tariff #ww-tariff-legend .ww-legend-separator{display:none}
+ #ww-cylinder-tariff #ww-tariff-legend .ww-legend-name{margin-right:3px}
+ #ww-cylinder-tariff #ww-tariff-legend::after{content:'¢/kWh';flex:none;white-space:nowrap}
+
+}
+</style><style>
+#ww-heater-relay-card[hidden]{display:none!important}
+#ww-heater-relay-card label{display:block;margin:12px 0 6px;font-size:13px}
+#ww-heater-relay-input{width:100%;box-sizing:border-box;min-width:0;font-size:16px}
+.ww-heater-relay-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ww-heater-relay-status{min-height:22px;overflow-wrap:anywhere}
+</style><style>#ww-kinetic-return-card[hidden]{display:none!important}</style><style id="ww-simplified-dashboard-notes">
+#cylinder-reassurance, #ww-cylinder-savings .ww-savings-main > span, #ww-projection-note{display:none!important}
+</style>
+<style id="ww-temperature-entity-style">#ww-heater-temperature-input{box-sizing:border-box;width:100%;min-width:0;font-size:16px}#ww-heater-temperature-note{margin-top:8px}</style>
+<style id="ww-temperature-limit-style">
+#ww-temperature-limit-card[hidden]{display:none!important}.ww-temperature-limit-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}.ww-temperature-limit-heading h2{margin-bottom:0}#ww-temperature-limit-toggle{min-width:92px;min-height:44px;flex-shrink:0;font:inherit;font-weight:600}#ww-temperature-limit-toggle[aria-checked="true"]{background:#00685f;color:#fff}.ww-temperature-limit-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.ww-temperature-limit-fields label{display:flex;flex-direction:column;gap:7px;font-size:13px}.ww-temperature-limit-fields input{box-sizing:border-box;font-size:16px}.ww-temperature-limit-actions{display:flex;flex-wrap:wrap;gap:8px}#ww-temperature-limit-status{min-height:22px}#ww-temperature-limit-reading{font-weight:600}@media(max-width:360px){.ww-temperature-limit-heading{align-items:flex-start;flex-direction:column}.ww-temperature-limit-fields{grid-template-columns:1fr}}
+</style>
+<style id="ww-current-temperature-style">.ww-temperature-live{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:14px 16px;border:1px solid #d5e7e2;border-radius:12px;background:#eff8f5;color:#00685f}.ww-temperature-live>span{font-size:14px;font-weight:600}.ww-temperature-live strong{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:28px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}.ww-temperature-live .ww-temperature-live-unit{font-size:14px;font-weight:500}</style>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed"><script>
+(()=>{
+ const KEY='wattWorth.session',MODE='wattWorth.ownLogin';let token=null,socket=null,seq=0,ready=false,retry=null,stopped=false;const requests=new Map();
+ const own=()=>sessionStorage.getItem(MODE)==='1';
+ const proxy=document.createElement('home-assistant');proxy.hidden=true;proxy.id='ww-session-host';
+ const connection={connected:false};
+ const h={user:null,states:{},config:{time_zone:'Pacific/Auckland'},connection,callWS:message=>new Promise((resolve,reject)=>{if(!connection.connected)return reject({code:'disconnected'});const id=++seq,timer=setTimeout(()=>{requests.delete(id);reject({code:'timeout'});},15000);requests.set(id,{resolve,reject,timer});socket.send(JSON.stringify({...message,id}));})};
+ function notify(){window.dispatchEvent(new Event('ww-session-updated'));}
+ function clearRequests(){for(const p of requests.values()){clearTimeout(p.timer);p.reject({code:'disconnected'});}requests.clear();}
+ function show(){document.documentElement.classList.add('ww-session-locked');notify();}
+ function lock(){connection.connected=false;h.user=null;h.states={};clearRequests();show();}
+ function parentHass(){let w=window.parent;for(let i=0;i<5;i++){try{const host=w.document.querySelector('home-assistant');if(host?.hass)return host.hass;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ const client=location.origin+'/';
+ async function request(path,data,form=false){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);try{const response=await fetch(path,{method:'POST',headers:form?undefined:{'Content-Type':'application/json'},body:form?new URLSearchParams(data):JSON.stringify(data),cache:'no-store',redirect:'error',signal:controller.signal});if(!response.ok)throw {code:'request_failed'};return await response.json();}finally{clearTimeout(timer);}}
+ async function connect(){
+  if(stopped)return;
+  try{
+   const stored=JSON.parse(sessionStorage.getItem(KEY)||'null');if(!stored?.refresh_token){show();return;}
+   const renewed=await request('/auth/token',{grant_type:'refresh_token',refresh_token:stored.refresh_token,client_id:client},true);token=renewed.access_token;if(!token)throw {code:'invalid_auth'};
+   socket=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/websocket');
+   socket.onmessage=async e=>{let m;try{m=JSON.parse(e.data);}catch(_){return;}
+    if(m.type==='auth_required'){socket.send(JSON.stringify({type:'auth',access_token:token}));return;}
+    if(m.type==='auth_invalid'){stopped=true;sessionStorage.removeItem(KEY);socket.close();lock();return;}
+    if(m.type==='auth_ok'){
+     connection.connected=true;
+     try{const [user,states,config]=await Promise.all([h.callWS({type:'auth/current_user'}),h.callWS({type:'get_states'}),h.callWS({type:'get_config'})]);h.user=user;h.states=Object.fromEntries(states.map(s=>[s.entity_id,s]));h.config=config;
+      const subscription=++seq;socket.send(JSON.stringify({id:subscription,type:'subscribe_events',event_type:'state_changed'}));ready=true;document.documentElement.classList.remove('ww-session-locked');notify();window.WW_TARIFF?.load();window.WW_TODAY_ENERGY?.refresh(true);
+     }catch(_){socket.close();}return;
+    }
+    if(m.type==='result'){const p=requests.get(m.id);if(p){requests.delete(m.id);clearTimeout(p.timer);m.success?p.resolve(m.result):p.reject({code:m.error?.code||'request_failed'});}return;}
+    if(m.type==='event'&&m.event?.event_type==='state_changed'){const d=m.event.data;if(d?.new_state)h.states[d.entity_id]=d.new_state;else if(d?.entity_id)delete h.states[d.entity_id];}
+   };
+   socket.onclose=()=>{lock();if(!stopped)retry=setTimeout(connect,5000);};socket.onerror=()=>socket.close();
+  }catch(_){show();notify();if(!stopped)retry=setTimeout(connect,10000);}
+ }
+ async function enter(session){if(!session?.refresh_token)throw {code:'invalid_auth'};sessionStorage.setItem(KEY,JSON.stringify({refresh_token:session.refresh_token}));sessionStorage.setItem(MODE,'1');location.reload();}
+ async function logout(){
+  const stored=JSON.parse(sessionStorage.getItem(KEY)||'null');
+  // Revoke only a Watt Worth owned token. A borrowed HA App session is left alone.
+  if(stored?.refresh_token){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const response=await fetch('/auth/revoke',{method:'POST',body:new URLSearchParams({token:stored.refresh_token}),cache:'no-store',redirect:'error',signal:controller.signal});if(!response.ok)throw {code:'revoke_failed'};}finally{clearTimeout(timer);}}
+  sessionStorage.setItem(MODE,'1');sessionStorage.removeItem(KEY);stopped=true;clearTimeout(retry);socket?.close();lock();location.reload();
+ }
+ window.WW_SESSION={canUseParent:()=>!!parentHass()?.user&&!sessionStorage.getItem(KEY),useParent:()=>{if(!parentHass()?.user||sessionStorage.getItem(KEY))return;sessionStorage.removeItem(MODE);location.reload();},current:()=>own()?h:parentHass(),owned:own,request,enter,logout,client,ready:()=>ready};
+ if(own()){proxy.hass=h;document.body.prepend(proxy);show();connect();}
+ else if(!parentHass()){sessionStorage.setItem(MODE,'1');proxy.hass=h;document.body.prepend(proxy);show();}
+})();
+
+</script>
+<!-- Fixed Top Header -->
+<header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)] pt-safe">
+<div class="h-16 px-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] text-on-surface font-bold tracking-tight leading-none">Watt Worth</span>
+<span class="font-label-sm text-[11px] text-primary font-semibold tracking-wider uppercase leading-none mt-1" title="Design preview: sample data and simulated controls">NZ · PREVIEW</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-[11px] font-semibold tracking-tight">Demo grid: 92% Clean</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary hover:opacity-90 active:scale-95 transition-all" onclick="switchTab('settings')">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Views Container -->
+<main class="flex-1 flex flex-col relative w-full px-4 pt-20 pb-28 bg-surface">
+<!-- ==================== VIEW 1: DASHBOARD ==================== -->
+<section class="flex flex-col w-full gap-4 transition-opacity duration-200" id="view-dashboard">
+<!-- Hot Water Cylinder Automation Card (Interactive Eco vs Boost) -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-5 shadow-sm flex flex-col gap-4 relative overflow-hidden transition-all duration-300 border border-outline-variant/20" id="cylinder-card">
+<div class="flex items-center justify-between" id="ww-cylinder-header">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center overflow-hidden border-2 border-surface-container-highest transition-colors duration-300" id="tank-avatar-box">
+<span class="material-symbols-outlined text-primary text-[26px] transition-transform duration-300" id="tank-avatar-icon">water_heater</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-[16px] text-on-surface font-bold" id="ww-cylinder-title"><span>Hot Water</span><span>Cylinder</span></h3>
+<span class="w-2.5 h-2.5 rounded-full bg-primary transition-all duration-300" id="header-status-dot"></span>
+</div>
+</div>
+</div>
+<!-- Interactive State Toggle Buttons -->
+<div class="inline-flex p-1 rounded-full bg-surface-container gap-1 shadow-inner" id="cylinder-toggle-group">
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary text-on-secondary transition-all duration-200 shadow-sm flex items-center gap-1 font-semibold" id="btn-auto" disabled aria-pressed="false" onclick="setMode('auto')" type="button">
+<span class="material-symbols-outlined text-[15px]">eco</span>
+<span>Eco Ready</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200 flex items-center gap-1 font-semibold" id="btn-boost" disabled aria-pressed="false" onclick="setMode('boost')" type="button">
+<span class="material-symbols-outlined text-[15px]">local_fire_department</span>
+<span>Boost Now</span>
+</button>
+</div>
+</div>
+<section id="ww-today-energy" aria-label="Today's hot water energy">
+<div><div class="ww-today-energy-label">Today’s heater energy</div><p id="ww-today-energy-status" role="status">Loading today’s usage…</p></div>
+<div class="ww-today-energy-reading"><strong id="ww-today-energy-value">--</strong><span>kWh</span></div>
+</section>
+<!-- Cartoonish Cutaway Tank & Metrics Interactive Section -->
+<div class="grid grid-cols-12 gap-3.5 items-center bg-surface-container-low rounded-xl p-4 relative overflow-hidden border border-outline-variant/30" id="tank-diagram-container">
+<!-- Cartoon Cylinder Cutaway Column -->
+<div class="col-span-5 sm:col-span-4 flex flex-col items-center justify-center relative select-none">
+<!-- Steam Particles Container -->
+<div class="relative w-20 h-6 flex justify-around items-end overflow-visible pointer-events-none mb-0.5 opacity-0 transition-opacity duration-500" id="steam-cloud">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-fixed/80 steam-anim-1 blur-[1px]"></div>
+<div class="w-3.5 h-3.5 rounded-full bg-orange-200/90 steam-anim-2 blur-[1.5px]"></div>
+<div class="w-2 h-2 rounded-full bg-primary-fixed/70 steam-anim-3 blur-[1px]"></div>
+</div>
+<!-- Cartoon Tank Body Shell -->
+<div class="relative w-20 h-32 rounded-t-[1.6rem] rounded-b-[1.2rem] bg-slate-900 border-[3.5px] border-slate-700/80 shadow-[0_6px_16px_rgba(0,0,0,0.14)] overflow-hidden flex flex-col justify-end transition-all duration-500" id="cartoon-tank-shell">
+<!-- Gauge tick marks -->
+<div class="absolute left-1.5 top-3 bottom-8 flex flex-col justify-between z-20 pointer-events-none opacity-40">
+<div class="w-2 h-0.5 bg-white rounded-full"></div>
+<div class="w-3 h-0.5 bg-white rounded-full"></div>
+<div class="w-2 h-0.5 bg-white rounded-full"></div>
+<div class="w-3.5 h-0.5 bg-white rounded-full"></div>
+<div class="w-2 h-0.5 bg-white rounded-full"></div>
+</div>
+<!-- Calm or Boiled Water Fill Area -->
+<div class="w-full relative transition-all duration-700 overflow-hidden flex flex-col justify-end bg-gradient-to-t from-primary via-primary to-primary-fixed-dim" id="water-fill" style="height: 82%;">
+<!-- Wave Cap -->
+<div class="w-[140%] h-3.5 absolute top-0 -left-2 wave-move opacity-80" id="water-surface">
+<svg class="w-full h-full fill-primary-fixed-dim" id="wave-svg" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,10 C15,0 35,20 50,10 C65,0 85,20 100,10 L100,20 L0,20 Z"></path>
+</svg>
+</div>
+<!-- Rising Bubbles Container -->
+<div class="absolute inset-0 z-10 pointer-events-none opacity-0 transition-opacity duration-300" id="bubbles-group">
+<div class="absolute bottom-2 left-3 w-2.5 h-2.5 rounded-full border-2 border-white/80 bg-white/40 bubble-anim-1"></div>
+<div class="absolute bottom-1 left-7 w-3.5 h-3.5 rounded-full border-2 border-white/90 bg-white/50 bubble-anim-2"></div>
+<div class="absolute bottom-3 right-3 w-2 h-2 rounded-full border border-white/70 bg-white/40 bubble-anim-3"></div>
+<div class="absolute bottom-2 left-10 w-2.5 h-2.5 rounded-full border-2 border-white/80 bg-white/40 bubble-anim-4"></div>
+<div class="absolute bottom-4 right-6 w-3 h-3 rounded-full border-2 border-white/90 bg-white/50 bubble-anim-5"></div>
+</div>
+<!-- Temperature Badge inside Tank -->
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none pt-2">
+<span class="font-label-sm text-[10px] text-white/90 font-bold uppercase tracking-wider bg-black/35 px-1.5 py-0.5 rounded-full shadow-sm" id="tank-status-micro">READY</span>
+</div>
+</div>
+<!-- Cartoon Heating Coil Element -->
+<div class="w-full h-8 bg-slate-950/90 border-t-2 border-slate-700/60 flex items-center justify-center px-1.5 relative z-20">
+<svg class="w-16 h-5 transition-all duration-300" fill="none" id="heating-coil-svg" viewbox="0 0 70 22">
+<path d="M4 11 C4 4, 12 4, 12 11 C12 18, 20 18, 20 11 C20 4, 28 4, 28 11 C28 18, 36 18, 36 11 C36 4, 44 4, 44 11 C44 18, 52 18, 52 11 C52 4, 60 4, 60 11 C60 18, 66 18, 66 11" id="coil-wire-path" stroke="#64748b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"></path>
+</svg>
+</div>
+</div>
+<!-- Coil Power Subtext -->
+<div class="mt-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400 transition-colors duration-300" id="coil-led"></span>
+<span class="font-data-mono-md text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider" id="coil-subtext">Element Off</span>
+</div>
+</div>
+<!-- Cylinder Status & Parameters Column -->
+<div class="col-span-7 sm:col-span-8 flex flex-col gap-2 justify-center" id="ww-cylinder-metrics">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Heating Status</span>
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md font-bold px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant transition-all duration-300" id="heating-status-pill">
+<span class="material-symbols-outlined text-[15px] text-primary" id="status-pill-icon">pause_circle</span>
+<span id="heating-status-label">Heating Paused</span>
+</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant" id="metric-schedule-title">Scheduled reheat</span>
+<span class="font-data-mono-md text-on-surface font-semibold transition-colors duration-300" id="metric-schedule-val">11:00 PM (12.5¢)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-on-surface-variant">Measured current</span>
+<span class="font-data-mono-md text-on-surface font-semibold"><span id="ww-measured-current">-- A</span></span>
+</div>
+
+<!-- Dynamic Standby / Boost Draw Strip -->
+<div class="p-2 rounded-lg bg-surface-container flex items-center justify-between mt-0.5 transition-all duration-300" id="wattage-strip">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px] text-primary" id="wattage-icon">bolt</span>
+<span id="wattage-label">Standby Draw</span>
+</div>
+<span class="font-data-mono-md text-label-md font-bold text-on-surface" id="wattage-val">0.02 kW</span>
+</div>
+</div>
+</div>
+<!-- Cylinder Notice Reassurance -->
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-[12px] px-1 transition-all duration-300" id="cylinder-reassurance">
+<span class="material-symbols-outlined text-[16px] text-primary" id="reassurance-icon">check_circle</span>
+<span id="reassurance-text">Enough hot water remaining for approx. 3 evening showers.</span>
+</div>
+<!-- Compact daily tariff within the heater card -->
+<div class="ww-tariff-card ww-cylinder-tariff" id="ww-cylinder-tariff">
+
+
+<div class="ww-tariff-caption"><span>24h tariff · local time</span><button onclick="switchTab('rates')">Edit rates &amp; times</button></div>
+<div id="ww-tariff-bar"></div><div class="ww-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div id="ww-tariff-legend" aria-label="Tariff colors and prices"></div></div>
+<!-- Recorded energy savings estimate -->
+<section id="ww-cylinder-savings" aria-label="Today's estimated electricity savings">
+<div class="ww-savings-heading"><div class="ww-savings-title"><h3>Estimated Savings Today</h3><button type="button" class="ww-estimate-link" onclick="openEstimateNotes()">About these estimates</button></div><div class="ww-savings-main"><strong id="ww-savings-amount">--</strong><span>estimated saving</span></div></div>
+<div id="ww-savings-projections">
+<div class="ww-projection-heading"><h4>Projected savings · based on yesterday</h4><span>Yesterday <b id="ww-projection-yesterday">--</b></span></div>
+<div class="ww-projection-grid"><div><span id="ww-projection-month-label">This month</span><strong id="ww-projection-month">--</strong></div><div><span id="ww-projection-year-label">This year</span><strong id="ww-projection-year">--</strong></div></div>
+<p id="ww-projection-note" role="status">Waiting for yesterday’s available energy records.</p>
+</div>
+
+</section>
+</div>
+</section>
+<!-- ==================== VIEW 2: HISTORY (用电记录 / Electricity History) ==================== -->
+<section class="hidden flex flex-col w-full gap-4" id="view-history">
+<div class="ww-tariff-card ww-history-overview">
+<div class="ww-history-header"><div class="ww-history-titles"><h2 class="font-headline-lg-mobile text-[22px] font-bold">Usage History</h2></div>
+<div id="ww-history-periods"><button type="button" data-history-period="day" onclick="setHistoryPeriod(this,'day')">Day</button><button type="button" data-history-period="week" onclick="setHistoryPeriod(this,'week')">Week</button><button type="button" data-history-period="month" onclick="setHistoryPeriod(this,'month')">Month</button><button type="button" data-history-period="year" onclick="setHistoryPeriod(this,'year')">Year</button></div></div>
+<div class="ww-history-date-nav"><button type="button" id="ww-history-prev" aria-label="Previous period">‹</button><strong id="ww-history-date">--</strong><button type="button" id="ww-history-next" aria-label="Next period">›</button></div>
+<div class="ww-history-metrics"><div><span>Recorded usage</span><strong id="ww-history-kwh">--</strong></div><div><span>Estimated cost</span><strong id="ww-history-cost">--</strong></div><div><span>Estimated savings</span><strong id="ww-history-saved">--</strong></div></div>
+<div class="ww-history-chart-heading"><h3 id="ww-history-chart-title">Daily electricity cost</h3><div class="ww-history-colors"><span><i style="background:#78cfc2"></i>Off Peak</span><span><i style="background:#f1c778"></i>Shoulder</span><span><i style="background:#c93f3f"></i>Peak</span></div></div>
+<div id="ww-history-bars" aria-label="Electricity cost chart"></div>
+<div class="ww-history-loading"><span id="ww-history-state" role="status">Choose a period to load records.</span><button type="button" id="ww-history-retry">Refresh</button></div>
+</div>
+
+</section>
+<!-- ==================== VIEW 3: RATES & TARIFF SETTINGS ==================== -->
+<section class="hidden flex flex-col w-full gap-4" id="view-rates">
+
+<div class="ww-tariff-card" id="ww-tariff-editor"><h2>Rates &amp; time settings</h2>
+
+
+<h3>Prices by color</h3><p>Set one price for each color. Every period of that type uses this price after saving.</p><div id="ww-tier-prices"></div><p id="ww-tier-price-note" role="status"></p><h3>Energy periods</h3><p>Cover the full day from 0 to 24 without gaps or overlaps.</p><div class="ww-period-edit ww-period-headings"><span>Start</span><span>End</span><span>Tier</span><span aria-hidden="true"></span></div><div id="ww-energy-periods"></div><button type="button" id="ww-tariff-add">Add period</button>
+<p id="ww-rate-message" role="status" aria-live="polite">Loading…</p>
+<div class="ww-tariff-actions"><button type="button" id="ww-tariff-save" disabled>Save</button><button type="button" id="ww-tariff-reload">Reload</button><button type="button" id="ww-tariff-defaults">Restore defaults</button></div>
+<p>Eco Ready follows this saved schedule: Peak turns the heater off; Shoulder and Off Peak turn it on. Boost Now keeps the heater on. Changing the time or tier applies to automatic control after saving; changing only the price does not change its tier.</p>
+<p>Prices are in cents/kWh, including GST, network charges and estimated losses. Fixed daily charges are excluded.</p>
+</div></section>
+<!-- ==================== VIEW 4: SETTINGS ==================== -->
+<section class="hidden flex flex-col w-full gap-4 transition-opacity duration-200" id="view-settings">
+
+<section class="ww-tariff-card" id="ww-account-card" aria-labelledby="ww-account-title">
+<h2 id="ww-account-title">Account</h2>
+<div class="ww-account-user"><span class="material-symbols-outlined" aria-hidden="true">account_circle</span><strong id="ww-account-name">Not signed in</strong></div>
+<p id="ww-account-session" role="status">Checking your session…</p>
+<div class="ww-account-actions">
+<button type="button" id="ww-account-logout">Log out</button>
+<button type="button" id="ww-account-switch">Switch account</button>
+<button type="button" id="ww-account-password">Change password</button>
+</div>
+<p>Use your Home Assistant credentials within Watt Worth. Signing out or switching here changes only the Watt Worth session; the outer Home Assistant App stays signed in.</p>
+</section>
+
+<section class="ww-tariff-card" id="ww-heater-relay-card" aria-labelledby="ww-heater-relay-title" hidden>
+<h2 id="ww-heater-relay-title">Heater control entity</h2>
+<p>Select the relay switch that controls the hot water heater.</p>
+<label for="ww-heater-relay-input">Switch entity</label>
+<input id="ww-heater-relay-input" list="ww-heater-relay-options" placeholder="switch.example" autocomplete="off" spellcheck="false" disabled>
+<datalist id="ww-heater-relay-options"></datalist>
+<label for="ww-heater-temperature-input">Heater temperature sensor</label>
+<input id="ww-heater-temperature-input" list="ww-heater-temperature-options" placeholder="sensor.example_temperature" autocomplete="off" spellcheck="false" disabled>
+<datalist id="ww-heater-temperature-options"></datalist>
+<p id="ww-heater-temperature-note">Optional. Select the heater’s temperature sensor. This setting does not change heater control.</p>
+<div class="ww-heater-relay-actions"><button type="button" id="ww-heater-relay-save" disabled>Save</button><button type="button" id="ww-heater-relay-reload">Reload settings</button></div>
+<p id="ww-heater-relay-status" role="status" aria-live="polite">Loading…</p>
+<p>Saving changes the control target for all accounts. The next smart-mode check uses this switch. The previous switch is left in its current state. Energy, power and current sensors are configured separately.</p>
+</section>
+<section class="ww-tariff-card" id="ww-night-pause-card" aria-labelledby="ww-night-pause-title" hidden>
+<div class="ww-night-pause-heading"><h2 id="ww-night-pause-title">Eco pause schedule</h2><button id="ww-night-pause-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="ww-night-pause-title" disabled>Disabled</button></div>
+<p>When enabled, Eco Ready turns the heater off during your saved pause period. When disabled, or outside that period, Eco Ready follows your saved tariff schedule. Boost Now is unaffected.</p>
+<div class="ww-pause-time-fields"><label>Start<input id="ww-night-pause-start" value="0" inputmode="numeric" autocomplete="off" disabled></label><label>End<input id="ww-night-pause-end" value="5" inputmode="numeric" autocomplete="off" disabled></label></div><p>Default: 0–5. Edit the hours as needed; an end earlier than the start means the next day. Save times without changing the switch, or toggle to save and enable or disable together.</p><button type="button" id="ww-night-pause-save" disabled>Save times</button><p id="ww-night-pause-status" role="status" aria-live="polite">Loading…</p><button type="button" id="ww-night-pause-reload">Reload settings</button>
+</section>
+<section class="ww-tariff-card" id="ww-temperature-limit-card" aria-labelledby="ww-temperature-limit-title" hidden>
+<div class="ww-temperature-limit-heading"><h2 id="ww-temperature-limit-title">Heater temperature limit</h2><button type="button" id="ww-temperature-limit-toggle" role="switch" aria-checked="false" aria-labelledby="ww-temperature-limit-title" disabled>Disabled</button></div>
+<p>Eco Ready only. At the upper temperature the heater turns off. After cooling by the restart difference, Eco Ready follows your saved tariffs and pause schedule again. Boost Now is unaffected.</p>
+<div class="ww-temperature-limit-fields"><label>Upper temperature (°C, 55–70)<input id="ww-temperature-limit-max" type="number" min="55" max="70" step="0.1" inputmode="decimal" placeholder="55–70" disabled></label><label>Restart difference (°C)<input id="ww-temperature-limit-delta" type="number" min="0.1" max="20" step="0.1" inputmode="decimal" value="2" disabled></label></div>
+<div id="ww-temperature-limit-reading" class="ww-temperature-live" role="status" aria-live="polite"><span>Current temperature</span><strong><span id="ww-temperature-live-value">--</span><span class="ww-temperature-live-unit">°C</span></strong></div><p id="ww-temperature-limit-resume">Set an upper temperature to see the restart threshold.</p>
+<div class="ww-temperature-limit-actions"><button type="button" id="ww-temperature-limit-save" disabled>Save temperature settings</button><button type="button" id="ww-temperature-limit-reload">Reload settings</button></div>
+<p id="ww-temperature-limit-status" role="status" aria-live="polite">Loading…</p>
+</section>
+<section class="ww-tariff-card" id="ww-language-card"><h2>Language</h2><p>Choose the display language for this device.</p><div id="ww-language-switch" role="group" aria-label="Language"><button type="button" data-ww-language="en" lang="en" aria-pressed="true">English</button><button type="button" data-ww-language="zh" lang="zh-CN" aria-pressed="false">中文</button></div><p>Your language preference is saved on this device.</p></section>
+
+
+
+<section class="ww-tariff-card" id="ww-estimate-notes" aria-labelledby="ww-estimate-title">
+<h2 id="ww-estimate-title">Estimates &amp; calculation rules</h2>
+<p class="ww-estimate-disclaimer">All savings shown are estimates. Please use your own electricity bills to check your actual costs and savings.</p>
+<table class="ww-estimate-table"><tbody><tr><th scope="row">What the amounts mean</th><td>All displayed savings and projections are estimates, not verified reductions on your electricity bill. Actual costs and savings should be checked against your own bills.</td></tr><tr><th scope="row">Energy source</th><td>Recorded hot-water-cylinder energy from Home Assistant, in kWh. Today starts at 00:00 in your Home Assistant time zone. Statistics may lag by a few minutes.</td></tr><tr><th scope="row">Peak-start reporting allowance</th><td>For estimates only, the first 15 minutes after each transition into Peak are assigned to the preceding non-Peak tier and its price. With the default schedule, 07:00–07:15 uses Off Peak and 17:00–17:15 uses Shoulder; Peak accounting starts at 07:15 and 17:15. Heater control still switches at the saved schedule boundaries. This allowance approximates reporting delays; it does not change the electricity retailer’s rates or prove the actual time of consumption.</td></tr><tr><th scope="row">Time-of-use cost</th><td>Recorded energy in each five-minute interval × the price for that time, summed for the day. Where an edited time boundary falls inside an interval, energy is spread proportionally across that interval.</td></tr><tr><th scope="row">Comparison cost</th><td>The same recorded energy charged entirely at your highest configured Peak price. If there is no Peak period, the highest configured price is used. This is a hypothetical comparison, not a record of your previous habits.</td></tr><tr><th scope="row">Estimated saving</th><td>Comparison cost minus time-of-use cost. A negative amount means the configured comparison is cheaper; it is not hidden or converted to zero.</td></tr><tr><th scope="row">Prices and exclusions</th><td>Calculations use your currently saved daily rates, including any GST, network costs and losses you have included in those rates. Changing the rates recalculates the estimates. Fixed daily fees, solar export credits, discounts and other invoice adjustments are not separately included.</td></tr><tr><th scope="row">Monthly projection</th><td>Yesterday’s estimated saving × the number of days in the current calendar month. This projects the whole month, not only the days remaining, and is not savings already achieved.</td></tr><tr><th scope="row">Yearly projection</th><td>Yesterday’s estimated saving × 365 days, or 366 in a leap year. This projects the whole year, not only the days remaining.</td></tr><tr><th scope="row">Projection assumptions</th><td>The estimated saving from yesterday’s available records repeats every day at your currently saved prices. Partial records may understate or bias projections. Weather, demand and future prices can change results. No saving is guaranteed.</td></tr><tr><th scope="row">Missing records</th><td>Projections use yesterday’s available valid five-minute records. Missing intervals are excluded, with no zero filling or scaling to a full day. Data coverage is shown, accounting for daylight-saving day lengths. No valid records means --.</td></tr><tr><th scope="row">History cost estimates</th><td>Dashboard and History use the same five-minute heater energy records and calculation ledger. Today uses a shared snapshot and five-minute cutoff on both pages. History groups those records into hourly, daily or monthly bars. Costs use your currently saved rates. Older five-minute records may have been purged by HA; missing records are excluded and never replaced with hourly estimates. The app does not reconstruct deleted records or verify invoices.</td></tr><tr><th scope="row">Other preview cards</th><td>Remaining settings preview content may contain sample data unless specifically connected to real data. Those sample values are not part of the real heater history or savings calculation.</td></tr></tbody></table>
+<p id="ww-rules-latest">Yesterday’s calculation basis will appear here when valid records are available.</p>
+</section>
+
+<div id="ww-kinetic-return-card" hidden class="ww-return-card w-full bg-surface-container-lowest rounded-2xl p-5 shadow-sm border border-outline-variant/20">
+  <h2 class="font-headline-sm text-body-md font-bold text-on-surface">Kinetic</h2>
+  <p class="ww-return-description">Return to your smart home dashboard.</p>
+  <a id="kinetic-return-link" href="/dashboard-kinetic/home" aria-label="Return to Kinetic">
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+    <span>Return to Kinetic</span>
+  </a>
+</div>
+</section>
+</main>
+<!-- ==================== EDIT PERIOD MODAL OVERLAY ==================== -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" id="period-modal" onclick="handleBackdropClick(event)">
+<div class="w-full max-w-lg mx-auto bg-surface-container-lowest rounded-t-3xl p-5 shadow-2xl transform translate-y-full transition-transform duration-300 flex flex-col gap-4 max-h-[90vh] overflow-y-auto pb-safe" id="period-modal-sheet">
+<!-- Modal Header -->
+<div class="flex items-center justify-between border-b border-surface-container pb-3">
+<div class="flex flex-col">
+<span class="font-label-sm text-[11px] font-bold text-primary uppercase tracking-wider" id="modal-slot-index">Slot 1 of 5</span>
+<h3 class="font-headline-sm text-[18px] font-bold text-on-surface">Edit Time Period</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" onclick="closePeriodModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Rate Tier Selector -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Tariff Rate Tier</span>
+<div class="grid grid-cols-3 gap-2" id="modal-tier-group">
+<button class="py-2.5 px-3 rounded-xl border-2 flex flex-col items-center gap-0.5 transition-all text-center" id="tier-btn-offpeak" onclick="setModalTier('offpeak')" type="button">
+<span class="w-2 h-2 rounded-full bg-primary mb-0.5"></span>
+<span class="font-headline-sm text-[12px] font-bold">Off-Peak</span>
+<span class="font-data-mono-md text-[13px] font-extrabold text-primary">12.5¢</span>
+</button>
+<button class="py-2.5 px-3 rounded-xl border-2 flex flex-col items-center gap-0.5 transition-all text-center" id="tier-btn-shoulder" onclick="setModalTier('shoulder')" type="button">
+<span class="w-2 h-2 rounded-full bg-tertiary-container mb-0.5"></span>
+<span class="font-headline-sm text-[12px] font-bold">Shoulder</span>
+<span class="font-data-mono-md text-[13px] font-extrabold text-tertiary-container">18.2¢</span>
+</button>
+<button class="py-2.5 px-3 rounded-xl border-2 flex flex-col items-center gap-0.5 transition-all text-center" id="tier-btn-peak" onclick="setModalTier('peak')" type="button">
+<span class="w-2 h-2 rounded-full bg-error mb-0.5"></span>
+<span class="font-headline-sm text-[12px] font-bold">Peak</span>
+<span class="font-data-mono-md text-[13px] font-extrabold text-error">33.5¢</span>
+</button>
+</div>
+</div>
+<!-- Time Range Stepper & Selectors -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<!-- Start Time Box -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5 border border-outline-variant/30">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase">Start Time</span>
+<div class="flex items-center justify-between">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center font-bold active:scale-95" onclick="adjustTime('start', -15)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-data-mono-md text-[20px] font-extrabold text-on-surface" id="modal-start-time">00:00</span>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center font-bold active:scale-95" onclick="adjustTime('start', 15)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- End Time Box -->
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5 border border-outline-variant/30">
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase">End Time</span>
+<div class="flex items-center justify-between">
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center font-bold active:scale-95" onclick="adjustTime('end', -15)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-data-mono-md text-[20px] font-extrabold text-on-surface" id="modal-end-time">07:00</span>
+<button class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center font-bold active:scale-95" onclick="adjustTime('end', 15)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Minute Snap Quick Chips -->
+<div class="flex items-center justify-between gap-1.5 pt-1">
+<span class="text-[11px] text-on-surface-variant font-semibold">Snap to:</span>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-body-sm font-data-mono-md text-[11px] font-bold text-on-surface hover:bg-surface-container-high" onclick="snapMinutes(':00')" type="button">:00</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-body-sm font-data-mono-md text-[11px] font-bold text-on-surface hover:bg-surface-container-high" onclick="snapMinutes(':15')" type="button">:15</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-body-sm font-data-mono-md text-[11px] font-bold text-on-surface hover:bg-surface-container-high" onclick="snapMinutes(':30')" type="button">:30</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container text-body-sm font-data-mono-md text-[11px] font-bold text-on-surface hover:bg-surface-container-high" onclick="snapMinutes(':45')" type="button">:45</button>
+<button class="px-2.5 py-1 rounded-lg bg-primary-fixed text-body-sm font-data-mono-md text-[11px] font-bold text-on-primary-fixed hover:opacity-90" onclick="adjustTime('end', 30)" type="button">+30m</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-3 pt-2">
+<button class="py-3 rounded-xl bg-surface-container text-on-surface font-headline-sm text-body-md font-bold active:scale-[0.98] transition-all text-center" onclick="closePeriodModal()" type="button">
+          Cancel
+        </button>
+<button class="py-3 rounded-xl bg-secondary text-on-secondary font-headline-sm text-body-md font-bold shadow-md hover:bg-secondary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5" onclick="savePeriodModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+          Apply &amp; Save Slot
+        </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full text-[13px] font-medium shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-3" id="toast">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[16px]">check_circle</span>
+<span id="toast-text">Period slot updated</span>
+</div>
+<!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)] border-t border-outline-variant/30">
+<div class="flex justify-around items-center h-16 px-1">
+<!-- Tab 1: Dashboard -->
+<button class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors active:scale-95 text-primary font-bold" id="tab-btn-dashboard" onclick="switchTab('dashboard')" type="button">
+<span class="material-symbols-outlined text-[22px]">energy_savings_leaf</span>
+<span class="font-label-sm text-[11px]">Dashboard</span>
+</button>
+<!-- Tab 2: History -->
+<button class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors active:scale-95 text-on-surface-variant font-medium" id="tab-btn-history" onclick="switchTab('history')" type="button">
+<span class="material-symbols-outlined text-[22px]">insights</span>
+<span class="font-label-sm text-[11px]">History</span>
+</button>
+<!-- Tab 3: Rates -->
+<button class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors active:scale-95 text-on-surface-variant font-medium" id="tab-btn-rates" onclick="switchTab('rates')" type="button">
+<span class="material-symbols-outlined text-[22px]">price_change</span>
+<span class="font-label-sm text-[11px]">Rates</span>
+</button>
+<!-- Tab 4: Settings -->
+<button class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors active:scale-95 text-on-surface-variant font-medium" id="tab-btn-settings" onclick="switchTab('settings')" type="button">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+<span class="font-label-sm text-[11px]">Settings</span>
+</button>
+</div>
+</nav>
+<!-- ==================== VANILLA INTERACTIVE SCRIPT ==================== -->
+<script>
+    // ----------------------------------------------------
+    // 1. DATA & STATE STORE
+    // ----------------------------------------------------
+    let currentTab = 'dashboard';
+    let currentCylinderMode = 'unavailable';
+
+    // 5 Scheduled Slots across the 24h
+    const tariffSlots = [
+      { id: 0, label: "Slot 1 (Night Off-Peak)", start: "00:00", end: "07:00", tier: "offpeak", rate: "12.5¢", width: 29.1 },
+      { id: 1, label: "Slot 2 (Morning Peak)", start: "07:00", end: "09:00", tier: "peak", rate: "32.0¢", width: 8.3 },
+      { id: 2, label: "Slot 3 (Afternoon Shoulder)", start: "09:00", end: "17:00", tier: "shoulder", rate: "18.2¢", width: 33.4 },
+      { id: 3, label: "Slot 4 (Evening Peak)", start: "17:00", end: "21:00", tier: "peak", rate: "34.5¢", width: 16.6 },
+      { id: 4, label: "Slot 5 (Late Off-Peak)", start: "21:00", end: "24:00", tier: "offpeak", rate: "12.5¢", width: 12.6 }
+    ];
+
+    let activeEditingSlotIndex = 0;
+    let modalSelectedTier = 'offpeak';
+
+    // ----------------------------------------------------
+    // 2. TAB SWITCHING LOGIC
+    // ----------------------------------------------------
+    function switchTab(tabId) {
+      currentTab = tabId;
+      const tabs = ['dashboard', 'history', 'rates', 'settings'];
+
+      tabs.forEach(tab => {
+        const viewEl = document.getElementById(`view-${tab}`);
+        const btnEl = document.getElementById(`tab-btn-${tab}`);
+        if (!viewEl || !btnEl) return;
+
+        if (tab === tabId) {
+          viewEl.classList.remove('hidden');
+          viewEl.style.opacity = '0';
+          setTimeout(() => { viewEl.style.opacity = '1'; }, 10);
+          btnEl.className = "flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors active:scale-95 text-primary font-bold";
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = "flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors active:scale-95 text-on-surface-variant font-medium";
+        }
+      });
+
+      // Scroll top smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabId === 'rates') {
+        // Rates are rendered by the persistent tariff controller.
+      }
+    }
+
+    // ----------------------------------------------------
+    // 3. CYLINDER ECO READY VS BOOST NOW INTERACTION
+    // ----------------------------------------------------
+    function openPeriodModal(slotIndex) {
+      activeEditingSlotIndex = slotIndex;
+      const slot = tariffSlots[slotIndex];
+      if (!slot) return;
+
+      document.getElementById('modal-slot-index').textContent = `Slot ${slotIndex + 1} of ${tariffSlots.length} • ${slot.label}`;
+      document.getElementById('modal-start-time').textContent = slot.start;
+      document.getElementById('modal-end-time').textContent = slot.end;
+
+      setModalTier(slot.tier);
+
+      const modalEl = document.getElementById('period-modal');
+      const sheetEl = document.getElementById('period-modal-sheet');
+
+      modalEl.classList.remove('opacity-0', 'pointer-events-none');
+      modalEl.classList.add('opacity-100');
+      sheetEl.classList.remove('translate-y-full');
+      sheetEl.classList.add('translate-y-0');
+    }
+
+    function closePeriodModal() {
+      const modalEl = document.getElementById('period-modal');
+      const sheetEl = document.getElementById('period-modal-sheet');
+
+      sheetEl.classList.remove('translate-y-0');
+      sheetEl.classList.add('translate-y-full');
+      modalEl.classList.remove('opacity-100');
+      modalEl.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'period-modal') {
+        closePeriodModal();
+      }
+    }
+
+    function setModalTier(tier) {
+      modalSelectedTier = tier;
+      const tiers = ['offpeak', 'shoulder', 'peak'];
+      tiers.forEach(t => {
+        const btn = document.getElementById(`tier-btn-${t}`);
+        if (!btn) return;
+        if (t === tier) {
+          if (t === 'offpeak') {
+            btn.className = "py-2.5 px-3 rounded-xl border-2 border-primary bg-primary-fixed/30 flex flex-col items-center gap-0.5 transition-all text-center ring-2 ring-primary/40 shadow-sm";
+          } else if (t === 'shoulder') {
+            btn.className = "py-2.5 px-3 rounded-xl border-2 border-tertiary-container bg-tertiary-fixed/40 flex flex-col items-center gap-0.5 transition-all text-center ring-2 ring-tertiary-container/40 shadow-sm";
+          } else {
+            btn.className = "py-2.5 px-3 rounded-xl border-2 border-error bg-error-container/50 flex flex-col items-center gap-0.5 transition-all text-center ring-2 ring-error/40 shadow-sm";
+          }
+        } else {
+          btn.className = "py-2.5 px-3 rounded-xl border border-surface-container-highest bg-surface-container-low flex flex-col items-center gap-0.5 transition-all text-center opacity-70 hover:opacity-100";
+        }
+      });
+    }
+
+    function adjustTime(type, minutesDelta) {
+      const elId = type === 'start' ? 'modal-start-time' : 'modal-end-time';
+      const el = document.getElementById(elId);
+      if (!el) return;
+
+      const [hrs, mins] = el.textContent.split(':').map(Number);
+      let totalMins = hrs * 60 + mins + minutesDelta;
+
+      if (totalMins < 0) totalMins = 0;
+      if (totalMins > 24 * 60) totalMins = 24 * 60;
+
+      const newHrs = Math.floor(totalMins / 60);
+      const newMins = totalMins % 60;
+      el.textContent = `${String(newHrs).padStart(2, '0')}:${String(newMins).padStart(2, '0')}`;
+    }
+
+    function snapMinutes(minuteStr) {
+      const el = document.getElementById('modal-end-time');
+      const hrs = el.textContent.split(':')[0];
+      el.textContent = `${hrs}${minuteStr}`;
+    }
+
+    function savePeriodModal() {
+      const slot = tariffSlots[activeEditingSlotIndex];
+      slot.start = document.getElementById('modal-start-time').textContent;
+      slot.end = document.getElementById('modal-end-time').textContent;
+      slot.tier = modalSelectedTier;
+      slot.rate = modalSelectedTier === 'offpeak' ? '12.5¢' : modalSelectedTier === 'shoulder' ? '18.2¢' : '33.5¢';
+
+      closePeriodModal();
+      showToast(`Period slot ${activeEditingSlotIndex + 1} updated (${slot.start} – ${slot.end})`);
+      // Rates are rendered by the persistent tariff controller.
+    }
+
+    // ----------------------------------------------------
+    // 5. TOAST NOTIFICATION UTILITY
+    // ----------------------------------------------------
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }, 2500);
+    }
+
+    // ----------------------------------------------------
+    // 6. RENDER RATES SCHEDULE LIST
+    // ----------------------------------------------------
+    function renderRatesSlotList() {
+      const listEl = document.getElementById('rates-slots-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      tariffSlots.forEach((slot, index) => {
+        const row = document.createElement('div');
+        row.className = "flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 hover:border-primary transition-all cursor-pointer";
+        row.onclick = () => openPeriodModal(index);
+
+        const tierBg = slot.tier === 'offpeak' ? 'bg-primary text-white' : slot.tier === 'shoulder' ? 'bg-tertiary-container text-white' : 'bg-error text-white';
+        const tierName = slot.tier === 'offpeak' ? 'Off-Peak' : slot.tier === 'shoulder' ? 'Shoulder' : 'Peak';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg ${tierBg} flex items-center justify-center font-data-mono-md text-[11px] font-bold">${index + 1}</span>
+            <div class="flex flex-col">
+              <span class="font-headline-sm text-body-sm font-bold text-on-surface">${slot.start} – ${slot.end}</span>
+              <span class="text-[11px] text-on-surface-variant">${tierName} tier</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-data-mono-md text-body-sm font-bold text-on-surface">${slot.rate}</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant">tune</span>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    // History Period Switcher Button Styling
+    function setHistoryPeriod(btn, period) {
+      const parent = btn.parentElement;
+      Array.from(parent.children).forEach(child => {
+        child.className = "px-2.5 py-1 rounded-full text-on-surface-variant font-label-md text-[12px]";
+      });
+      btn.className = "px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-md text-[12px] font-bold shadow-sm";
+      showToast(`Showing ${period.toUpperCase()} consumption breakdown`);
+    }
+
+    // Initialize Default State on Load
+    // Mode is read from HA by the shared controller; never write a default on load.
+    // Rates are rendered by the persistent tariff controller.
+  </script>
+<script>
+document.getElementById('kinetic-return-link').addEventListener('click',function(event){
+  event.preventDefault();event.stopPropagation();
+  if(window.WW_SESSION?.current()?.user?.is_admin!==true)return;
+  const destination='/dashboard-kinetic/home';
+  try{
+    if(window.parent!==window&&window.parent.document.querySelector('home-assistant')){
+      const host=window.parent,from=host.location.pathname+host.location.search+host.location.hash;
+      host.history.pushState({from},'',destination);
+      host.dispatchEvent(new host.CustomEvent('location-changed',{detail:{replace:false},bubbles:true,composed:true}));
+      return;
+    }
+  }catch(_){}
+  window.location.assign(destination);
+});
+</script>
+<script>
+(() => {
+  const CONFIG='input_text.kinetic_hot_water_schedule';
+  const relayId=states=>states?.['sensor.kinetic_hot_water_scheduler']?.attributes?.switch_entity||'switch.wifizhi_neng_ji_liang_hw_switch';
+  const POWER='sensor.wifizhi_neng_ji_liang_hw_power';
+  const CURRENT='sensor.wifizhi_neng_ji_liang_hw_current';
+  const base='px-3.5 py-1.5 rounded-full font-label-md text-label-md transition-all duration-200 flex items-center gap-1 font-semibold';
+  let busy=false, lastHass=null;
+  const text=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  function hass(){
+    let frame=window;
+    for(let i=0;i<5;i++){
+      try{const h=frame.document.querySelector('home-assistant')?.hass;if(h?.callWS&&h?.states)return h;if(frame===frame.parent)break;frame=frame.parent;}catch(_){break;}
+    }
+    return null;
+  }
+  function parse(raw){
+    try{
+      const c=JSON.parse(raw);
+      if(!c||![0,1,false,true].includes(c.e)||!Array.isArray(c.p)||!c.p.length||c.p.length>24)return null;
+      let end=0;
+      for(const p of c.p.slice().sort((a,b)=>a[0]-b[0])){
+        if(!Array.isArray(p)||p.length!==5||![p[0],p[1],p[2]].every(x=>typeof x==='number'&&Number.isFinite(x))||p[0]!==end||!(0<=p[0]&&p[0]<p[1]&&p[1]<=24)||p[2]<0||typeof p[3]!=='string'||p[3].length>24||![0,1,false,true].includes(p[4]))return null;
+        end=p[1];
+      }
+      return end===24?c:null;
+    }catch(_){return null;}
+  }
+  function paint(states){
+    const cfg=parse(states?.[CONFIG]?.state),relay=states?.[relayId(states)]?.state;
+    const connected=!!states&&lastHass?.connection?.connected!==false;
+    const ready=connected&&!!cfg&&['on','off'].includes(relay)&&!window.WW_HEATER_RELAY?.isBusy?.();
+    const mode=!ready?'unavailable':cfg.e?'auto':relay==='on'?'boost':'off';
+    currentCylinderMode=mode;
+    for(const [id,on] of [['btn-auto',mode==='auto'],['btn-boost',mode==='boost']]){
+      const button=document.getElementById(id);
+      button.className=base+(on?' bg-secondary text-on-secondary shadow-sm':' text-on-surface-variant');
+      button.disabled=busy||!ready;button.setAttribute('aria-pressed',String(on));
+      button.title=id==='btn-auto'?'Automatic: Peak off; Shoulder and Off Peak on':'Always on · shared with Kinetic';
+    }
+    const raw=states?.[POWER]?.state,power=raw!=null&&raw!==''&&Number.isFinite(+raw)?+raw:null;
+    const watts=power==null?null:states[POWER].attributes?.unit_of_measurement==='kW'?power*1000:power;
+    const currentRaw=states?.[CURRENT]?.state;
+    let amps=currentRaw!=null&&currentRaw!==''&&Number.isFinite(+currentRaw)?+currentRaw:null;
+    if(amps!=null&&states[CURRENT].attributes?.unit_of_measurement==='mA')amps/=1000;
+    text('ww-measured-current',amps==null?'-- A':amps.toFixed(2)+' A');
+    const drawing=amps!=null?amps>0:watts!=null&&watts>10;
+    const heating=ready&&relay==='on'&&drawing;
+    const animate=ready&&(mode==='boost'||(mode==='auto'&&heating));
+    const status=!ready?'Unavailable':relay==='off'?'Off':heating?'Heating':watts==null?'Powered on':'Standby';
+    text('heating-status-label',status);
+    text('status-pill-icon',heating?'local_fire_department':'water_drop');
+    text('tank-status-micro',status.toUpperCase());
+    text('coil-subtext',status);text('wattage-val',watts==null?'-- W':Math.round(watts)+' W');
+    text('wattage-label','Measured power');text('metric-schedule-title','Control mode');
+    text('metric-schedule-val',mode==='auto'?'Eco Ready':mode==='boost'?'Boost Now':mode==='off'?'Off · Smart disabled':'Unavailable');
+    text('reassurance-text',mode==='auto'?'Automatic mode: Peak off; Shoulder and Off Peak on. Uses your saved Watt Worth time periods.':mode==='boost'?'Always-on mode. Smart scheduling is disabled.':mode==='off'?'The heater is off and smart scheduling is disabled.':'Connect through Home Assistant to read the heater state.');
+    document.getElementById('water-fill').className='w-full relative transition-all duration-700 overflow-hidden flex flex-col justify-end '+(animate?'bg-gradient-to-t from-[#ff4500] via-[#ff7a00] to-[#ffb347]':'bg-gradient-to-t from-primary via-primary to-primary-fixed-dim');
+    document.getElementById('wave-svg').className.baseVal='w-full h-full '+(animate?'fill-[#ffb347]':'fill-primary-fixed-dim');
+    document.getElementById('coil-wire-path')?.setAttribute('stroke',animate?'#ff3b30':'#64748b');
+    document.getElementById('coil-wire-path')?.setAttribute('stroke-width',animate?'5.5':'4.5');
+    document.getElementById('coil-led').className='w-1.5 h-1.5 rounded-full '+(animate?'bg-red-500 animate-ping':'bg-slate-400');
+    document.getElementById('heating-coil-svg')?.classList.toggle('coil-glow',animate);
+    for(const id of ['bubbles-group','steam-cloud']){
+      document.getElementById(id)?.classList.toggle('opacity-0',!animate);
+      document.getElementById(id)?.classList.toggle('opacity-100',animate);
+    }
+    return {cfg,relay,ready,mode};
+  }
+  function sync(){lastHass=hass();return paint(lastHass?.states);}
+  function request(h,msg){
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('Home Assistant did not respond. Refresh to check the current mode.')),12000);
+      Promise.resolve().then(()=>h.callWS(msg)).then(resolve,reject).finally(()=>clearTimeout(timer));
+    });
+  }
+  const service=(h,domain,name,id,data={})=>request(h,{type:'call_service',domain,service:name,target:{entity_id:id},service_data:data});
+  window.WW_MODE_STATUS={isBusy:()=>busy};
+  window.setMode=async mode=>{
+    if(busy||!['auto','boost'].includes(mode))return;
+    const current=sync(),h=lastHass;
+    if(!current.ready){showToast('Home Assistant or heater configuration is unavailable.');return;}
+    busy=true;paint(h.states);
+    try{
+      const control=await request(h,{type:'kinetic_dashboard/hot_water/status'});
+      const RELAY=control?.switch_entity||relayId(h.states);
+      if(!/^switch\.[a-z0-9_]+$/.test(RELAY))throw new Error('The heater or saved schedule is unavailable.');
+      const list=await request(h,{type:'get_states'});
+      const states=Object.fromEntries(list.map(s=>[s.entity_id,s]));
+      const cfg=parse(states[CONFIG]?.state);
+      if(!cfg||!['on','off'].includes(states[RELAY]?.state))throw new Error('The heater or saved schedule is unavailable.');
+      if(mode==='auto'){
+        const status=await request(h,{type:'kinetic_dashboard/hot_water/status'});
+        if(!status?.available)throw new Error('Smart scheduler is unavailable.');
+      }
+      const next={...cfg,e:mode==='auto'?1:0},value=JSON.stringify(next);
+      if(value.length>255)throw new Error('The schedule exceeds the Home Assistant storage limit.');
+      if(!!cfg.e!==!!next.e){
+        await service(h,'input_text','set_value',CONFIG,{value});
+        const confirmed=await request(h,{type:'get_states'});
+        if(confirmed.find(s=>s.entity_id===CONFIG)?.state!==value)throw new Error('The saved mode could not be confirmed.');
+      }
+      if(mode==='boost'&&states[RELAY].state!=='on')await service(h,'switch','turn_on',RELAY);
+      const actual=await request(h,{type:'get_states'});
+      const fresh=Object.fromEntries(actual.map(s=>[s.entity_id,s]));
+      const saved=parse(fresh[CONFIG]?.state);
+      paint(fresh);
+      if(!saved||!!saved.e!==(mode==='auto')||(mode==='boost'&&fresh[RELAY]?.state!=='on'))throw new Error('The requested mode could not be confirmed.');
+      showToast(mode==='auto'?'Eco Ready · Automatic time-of-use control enabled':'Boost · Always-on mode enabled');
+    }catch(error){sync();showToast(error?.message||'Mode change failed. Check the current state.');}
+    finally{busy=false;sync();}
+  };
+  sync();setInterval(()=>{if(!busy)sync();},1000);
+  addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)sync();});
+})();
+
+</script>
+<script>
+(() => {
+ const defaults={periods:[[0,420,0,24.34],[420,540,2,44.56],[540,1020,1,26.18],[1020,1260,2,44.56],[1260,1440,0,24.34]]};
+ const names=['Off Peak','Shoulder','Peak'],colors=['#78cfc2','#f1c778','#c93f3f'];
+ const clone=v=>JSON.parse(JSON.stringify(v));
+ let profile=clone(defaults),draft=clone(defaults),revision=0,loaded=false,dirty=false,busy=false,host=null;
+ const $=id=>document.getElementById(id),time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ const editTime=n=>n%60===0?String(n/60):time(n);
+ function minutes(s){s=s.trim();if(/^(?:[01]?\d|2[0-4])$/.test(s))return Number(s)*60;if(!/^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(s))throw Error('Enter an hour from 0 to 24, or HH:MM for minutes.');const [h,m]=s.split(':').map(Number);return h*60+m;}
+
+ function hass(){let w=window;for(let i=0;i<5;i++){try{const h=w.document.querySelector('home-assistant')?.hass;if(h?.callWS)return h;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ function request(h,msg){return new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Home Assistant did not respond.')),12000);Promise.resolve().then(()=>h.callWS(msg)).then(resolve,reject).finally(()=>clearTimeout(t));});}
+ const msg=t=>{$('ww-rate-message').textContent=t;};
+ function now(){const zone=host?.config?.time_zone||'Pacific/Auckland';const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,month:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {month:+p.month,minute:+p.hour*60+(+p.minute)};}
+ function segments(p){return p.periods.map(r=>({start:r[0],end:r[1],tier:r[2],rate:r[3]}));}
+ function display(){
+  const n=now(),slots=segments(profile,n.month),current=slots.find(s=>s.start<=n.minute&&s.end>n.minute);
+  $('ww-tariff-bar').innerHTML=slots.map(s=>'<button type="button" style="border:0;background:'+colors[s.tier]+';width:'+((s.end-s.start)/14.4)+'%;height:28px;'+''+'" title="'+time(s.start)+'–'+time(s.end)+' '+s.rate.toFixed(2)+'¢/kWh" onclick="switchTab(\'rates\')"></button>').join('');
+  window.dispatchEvent(new Event('ww-tariffs-updated'));
+  $('ww-tariff-legend').innerHTML=names.map((name,tier)=>{
+    const rates=[...new Set(slots.filter(s=>s.tier===tier).map(s=>s.rate))].sort((a,b)=>a-b);
+    if(!rates.length)return '';
+    const label=rates.length===1?rates[0].toFixed(2):rates[0].toFixed(2)+'–'+rates[rates.length-1].toFixed(2);
+    return '<span class="ww-legend-item"><span class="ww-legend-swatch" style="background:'+colors[tier]+'" aria-hidden="true"></span><span><span class="ww-legend-name">'+name+'</span><span class="ww-legend-separator"> · </span><b>'+label+'<span class="ww-legend-unit">¢/kWh</span></b></span></span>';
+  }).join('');
+  const marker=document.createElement('span');marker.id='ww-tariff-now';
+  marker.style.left=(n.minute/1440*100)+'%';
+  marker.setAttribute('role','img');marker.setAttribute('aria-label','Current time '+time(n.minute));
+  marker.title='Current time '+time(n.minute);$('ww-tariff-bar').appendChild(marker);
+ }
+ let priceDraft=null;
+ function tierPrices(){return priceDraft||names.map((_,tier)=>draft.periods.find(p=>p[2]===tier)?.[3]??defaults.periods.find(p=>p[2]===tier)[3]);}
+ function editor(reset=false){
+  if(reset)priceDraft=null;const prices=tierPrices();
+  $('ww-tier-prices').innerHTML=names.map((name,tier)=>'<label class="ww-tier-price"><span class="ww-legend-swatch" style="background:'+colors[tier]+'" aria-hidden="true"></span><span>'+name+'</span><span class="ww-tier-price-value"><input aria-label="'+name+' cents per kWh" type="number" min="0" max="1000" step="0.01" data-tier-price="'+tier+'" value="'+prices[tier]+'"><span>¢/kWh</span></span></label>').join('');
+  $('ww-tier-price-note').textContent=names.some((_,t)=>new Set(draft.periods.filter(p=>p[2]===t).map(p=>p[3])).size>1)?'Some saved periods of the same color have different prices. The first price is shown; saving will apply it to all periods of that color.':'';
+  $('ww-energy-periods').innerHTML=draft.periods.map((r,i)=>'<div class="ww-period-edit"><input aria-label="Period '+(i+1)+' start" data-period="'+i+':0" inputmode="decimal" value="'+editTime(r[0])+'"><input aria-label="Period '+(i+1)+' end" data-period="'+i+':1" inputmode="decimal" value="'+editTime(r[1])+'"><select style="border-left:5px solid '+colors[r[2]]+'" aria-label="Period '+(i+1)+' tier" data-period="'+i+':2">'+names.map((n,t)=>'<option value="'+t+'"'+(t===r[2]?' selected':'')+'>'+n+'</option>').join('')+'</select><button type="button" data-delete="'+i+'" aria-label="Remove period '+(i+1)+'">×</button></div>').join('');
+  $('ww-tariff-save').disabled=!loaded||busy||!host?.user?.is_admin;
+  $('ww-tariff-reload').disabled=busy;
+ }
+ function collect(){
+  const p=clone(draft),prices=[];
+  document.querySelectorAll('[data-tier-price]').forEach(el=>{const v=el.value===''?NaN:+el.value;if(!Number.isFinite(v)||v<0||v>1000)throw Error('Enter a price from 0 to 1000 cents/kWh for each color.');prices[+el.dataset.tierPrice]=v;});
+  document.querySelectorAll('[data-period]').forEach(el=>{const [i,k]=el.dataset.period.split(':').map(Number);p.periods[i][k]=k===2?+el.value:minutes(el.value.trim());});
+  priceDraft=prices;p.periods.forEach(row=>{row[3]=prices[row[2]];});return p;
+ }
+ async function load(){
+  host=hass();if(!host){loaded=false;editor();msg('Open through Home Assistant to load and save shared settings.');return;}
+  try{const saved=await request(host,{type:'kinetic_dashboard/tariffs/get'});profile=clone(saved.profile);draft=clone(profile);revision=saved.revision;loaded=true;dirty=false;editor(true);display();msg((saved.customized?'Your saved settings loaded.':'Default rates loaded. Customize and save when ready.')+(!host.user?.is_admin?' An administrator can edit shared prices.':''));}
+  catch(_){loaded=false;window.dispatchEvent(new Event('ww-tariffs-updated'));editor();msg('Tariff service unavailable. Restart HA after the update, then press Reload. Defaults are shown only; nothing has been saved.');}
+ }
+ $('ww-tariff-editor').addEventListener('input',e=>{dirty=true;if(e.target.matches('select[data-period]'))e.target.style.borderLeftColor=colors[+e.target.value];});
+ $('ww-tariff-editor').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(b){try{draft=collect();draft.periods.splice(+b.dataset.delete,1);dirty=true;editor();}catch(error){msg(error.message);}}});
+ $('ww-tariff-add').onclick=()=>{try{draft=collect();if(draft.periods.length>=24)throw Error('Maximum 24 periods.');const last=draft.periods[draft.periods.length-1];draft.periods.push([last?last[1]:0,1440,0,24.34]);dirty=true;editor();}catch(e){msg(e.message);}};
+ $('ww-tariff-defaults').onclick=()=>{draft=clone(defaults);dirty=true;editor(true);msg('Defaults restored in the editor. Press Save to apply.');};
+ $('ww-tariff-reload').onclick=()=>{if(dirty&&!confirm(window.WW_I18N?.t('Discard unsaved tariff edits?')||'Discard unsaved tariff edits?'))return;load();};
+ $('ww-tariff-save').onclick=async()=>{
+  if(busy||!loaded||!host?.user?.is_admin)return;
+  try{draft=collect();busy=true;$('ww-tariff-save').disabled=true;msg('Saving to Home Assistant…');const saved=await request(host,{type:'kinetic_dashboard/tariffs/save',revision,profile:draft});profile=clone(saved.profile);draft=clone(profile);revision=saved.revision;dirty=false;editor(true);display();msg('Saved to Home Assistant. These rates survive restart and are shared across devices.');}
+  catch(e){msg(e.message||'Save failed. Your edits are retained.');}
+  finally{busy=false;$('ww-tariff-save').disabled=!loaded||!host?.user?.is_admin;$('ww-tariff-reload').disabled=false;}
+ };
+ window.openPeriodModal=()=>{switchTab('rates');$('ww-tariff-editor').scrollIntoView({behavior:'smooth'});};
+ window.renderRatesSlotList=()=>{};
+ window.WW_TARIFF={defaults,segments,getProfile:()=>clone(profile),isLoaded:()=>loaded,hasUnsavedChanges:()=>dirty,isSaving:()=>busy,load};
+ editor();display();load();
+ setInterval(()=>{display();if(!dirty&&!busy)load();},30000);
+})();
+
+</script>
+<script>
+(() => {
+ const entity='sensor.wifizhi_neng_ji_liang_hw_total_energy';
+ const value=document.getElementById('ww-today-energy-value'),status=document.getElementById('ww-today-energy-status');
+ let busy=false,lastAttempt=0,dayKey='';let snapshot={state:'loading'};
+ function publish(data){snapshot=data;window.dispatchEvent(new Event('ww-energy-updated'));}
+ function hass(){let w=window;for(let i=0;i<5;i++){try{const h=w.document.querySelector('home-assistant')?.hass;if(h?.callWS)return h;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ function parts(date,zone){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));}
+ function midnight(date,zone){
+  const p=parts(date,zone),target=Date.UTC(+p.year,+p.month-1,+p.day);
+  let guess=target;
+  for(let i=0;i<4;i++){const local=parts(new Date(guess),zone),asUTC=Date.UTC(+local.year,+local.month-1,+local.day,+local.hour,+local.minute,+local.second);const delta=target-asUTC;if(!delta)break;guess+=delta;}
+  return {start:new Date(guess),key:p.year+'-'+p.month+'-'+p.day};
+ }
+ function sum(rows,start,end){
+  if(!Array.isArray(rows))return null;
+  const points=new Map();
+  for(const row of rows){const t=typeof row.start==='number'?(row.start<1e12?row.start*1000:row.start):Date.parse(row.start);if(t>=+start&&t<+end&&typeof row.change==='number'&&Number.isFinite(row.change)&&row.change>=0)points.set(t,row.change);}
+  return points.size?[...points.values()].reduce((a,b)=>a+b,0):null;
+ }
+ let activeRequest=null,requestedCutoff='';
+ function refresh(force=false){if(activeRequest)return activeRequest;activeRequest=update(force).finally(()=>{activeRequest=null;});return activeRequest;}
+ async function update(force=false){
+  const h=hass();if(!h||h.connection?.connected===false){value.textContent='--';status.textContent='Connect to Home Assistant to load today’s usage.';publish({state:'unavailable'});return;}
+  const now=WW_FIVE_MINUTE.cutoff(),zone=h.config?.time_zone||'Pacific/Auckland',day=midnight(now,zone),cutoff=now.toISOString();
+  if(day.key!==dayKey){dayKey=day.key;lastAttempt=0;requestedCutoff='';value.textContent='--';status.textContent='Loading today’s usage…';publish({state:'loading'});}
+  if(!force&&requestedCutoff===cutoff&&Date.now()-lastAttempt<300000)return;
+  requestedCutoff=cutoff;lastAttempt=Date.now();
+  try{
+   const data=await WW_FIVE_MINUTE.read(day.start,now,force);
+   if(midnight(WW_FIVE_MINUTE.cutoff(),zone).key!==day.key)return;
+   const total=sum(data?.[entity],day.start,now);value.textContent=total==null?'--':total.toFixed(2);
+   publish({state:total==null?'empty':'ready',rows:data?.[entity],start:day.start.toISOString(),end:cutoff,zone});
+   status.textContent=total==null?'No recorded energy data for today yet.':'';
+  }catch(_){value.textContent='--';status.textContent='Today’s usage is unavailable. Check the energy sensor’s recording.';publish({state:'unavailable'});}
+ }
+ window.WW_TODAY_ENERGY={midnight,sum,refresh,getSnapshot:()=>snapshot};
+ refresh();setInterval(()=>{if(!document.hidden)refresh();},30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+})();
+
+</script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const money=n=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD'}).format(n);
+ function calculate(rows,start,end,zone,profile){return WW_ENERGY_COST.calculate(rows,start,end,zone,profile);}
+
+ function empty(reason){$('ww-savings-amount').textContent='--';$('ww-savings-amount').title=reason;}
+ function render(){
+  const meter=window.WW_TODAY_ENERGY?.getSnapshot(),tariff=window.WW_TARIFF;
+  if(!tariff?.isLoaded()){empty('Load your saved tariff settings through Home Assistant to estimate savings.');return;}
+  if(!meter||meter.state!=='ready'){empty('Waiting for today’s recorded heater energy. No savings estimate is available yet.');return;}
+  const result=calculate(meter.rows,new Date(meter.start),new Date(meter.end),meter.zone,tariff.getProfile());
+  if(!result){empty('Not enough recorded energy data to estimate savings.');return;}
+  $('ww-savings-amount').textContent=money(result.saved);
+  $('ww-savings-amount').title='Estimated saving. See Settings for calculation rules.';
+ }
+ window.WW_SAVINGS={calculate,render};
+ addEventListener('ww-energy-updated',render);addEventListener('ww-tariffs-updated',render);
+ render();
+})();
+
+</script>
+<script>
+(() => {
+ const entity='sensor.wifizhi_neng_ji_liang_hw_total_energy';
+ const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD'}).format(n);
+ let data=null,key='',busy=false,lastAttempt=0;
+ function hass(){let w=window;for(let i=0;i<5;i++){try{const h=w.document.querySelector('home-assistant')?.hass;if(h?.callWS)return h;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ function calendar(date,zone){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(p=>[p.type,p.value]));const year=+p.year,month=+p.month;return {year,month,monthDays:new Date(Date.UTC(year,month,0)).getUTCDate(),yearDays:year%4===0&&(year%100!==0||year%400===0)?366:365};}
+ function span(date,zone){const today=WW_TODAY_ENERGY.midnight(date,zone),yesterday=WW_TODAY_ENERGY.midnight(new Date(+today.start-12*3600000),zone);return {start:yesterday.start,end:today.start,key:zone+':'+today.key,date:yesterday.key,zone};}
+ function coverage(rows,start,end){
+  const records=WW_FIVE_MINUTE.normalize(rows,start,end),expected=Math.round((+end-+start)/300000);
+  let covered=0,last=+start;
+  for(const row of records){const stop=Math.min(row.end,+end);covered+=Math.max(0,stop-Math.max(row.start,last));last=Math.max(last,stop);}
+  return {rows:records,count:records.length,expected,percent:(covered/(+end-+start)*100).toFixed(1),full:covered===+end-+start};
+ }
+ function complete(rows,start,end){return coverage(rows,start,end).full;}
+ function project(daily,date,zone){const c=calendar(date,zone);return {...c,week:daily*7,month:daily*c.monthDays,year:daily*c.yearDays};}
+ function empty(note){for(const id of ['ww-projection-yesterday','ww-projection-month','ww-projection-year'])$(id).textContent='--';$('ww-projection-note').textContent=note;$('ww-rules-latest').textContent=note;}
+ function render(){
+  if(!data||!WW_TARIFF.isLoaded()){empty('Collecting yesterday’s available energy records and your saved rates.');return;}
+  const result=WW_SAVINGS.calculate(data.rows,data.start,data.end,data.zone,WW_TARIFF.getProfile());
+  if(!result){empty('Yesterday’s energy data is insufficient for a projection.');return;}
+  const p=project(result.saved,new Date(),data.zone);
+  $('ww-projection-yesterday').textContent=money(result.saved);
+  $('ww-projection-month').textContent=money(p.month);
+  $('ww-projection-year').textContent=money(p.year);
+  $('ww-projection-month-label').textContent='This month · '+p.monthDays+' days';
+  $('ww-projection-year-label').textContent='This year · '+p.yearDays+' days';
+  const basis=coverage(data.rows,data.start,data.end);
+  $('ww-projection-note').textContent='Based on yesterday · '+data.date+' · valid records '+basis.count+'/'+basis.expected+' ('+basis.percent+'% coverage). Missing intervals excluded; no full-day scaling.';
+  $('ww-rules-latest').textContent='Latest projection basis: '+data.date+' · '+result.kwh.toFixed(2)+' kWh recorded · '+money(result.saved)+' estimated saving at the currently saved rates. Valid records '+basis.count+'/'+basis.expected+' ('+basis.percent+'% coverage). Missing intervals excluded; no full-day scaling.';
+ }
+ async function refresh(force=false){
+  if(busy)return;
+  const h=hass();if(!h||h.connection?.connected===false){data=null;empty('Connect to Home Assistant to load yesterday’s usage.');return;}
+  const zone=h.config?.time_zone||'Pacific/Auckland',day=span(new Date(),zone);
+  if(day.key!==key){key=day.key;data=null;lastAttempt=0;empty('Loading yesterday’s available energy records…');}
+  if(!force&&Date.now()-lastAttempt<300000)return;
+  busy=true;lastAttempt=Date.now();let timer;
+  try{
+   const response=await new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(Error('Statistics request timed out.')),12000);Promise.resolve().then(()=>h.callWS({type:'recorder/statistics_during_period',start_time:day.start.toISOString(),end_time:day.end.toISOString(),statistic_ids:[entity],period:'5minute',types:['change'],units:{energy:'kWh'}})).then(resolve,reject);});
+   if(span(new Date(),zone).key!==day.key)return;
+   const basis=coverage(response?.[entity],day.start,day.end);
+   if(!basis.count){data=null;empty('No valid energy records for yesterday. Projections are unavailable.');return;}
+   data={...day,rows:basis.rows};render();
+  }catch(_){data=null;empty('Yesterday’s usage is unavailable. Projections cannot be calculated yet.');}
+  finally{clearTimeout(timer);busy=false;}
+ }
+ window.WW_PROJECTIONS={calendar,span,coverage,complete,project,refresh,render};
+ addEventListener('ww-tariffs-updated',render);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+ refresh();setInterval(()=>{if(!document.hidden)refresh();},30000);
+})();
+
+</script>
+<script>window.openEstimateNotes=function(){switchTab('settings');requestAnimationFrame(function(){document.getElementById('ww-estimate-notes').scrollIntoView({behavior:'smooth',block:'start'});});};</script>
+<script>
+(() => {
+ const current=document.querySelector('meta[name="watt-worth-build"]')?.content;
+ if(!current)return;
+ let checking=false,pending=null,reloading=false;
+ const label=document.getElementById('ww-update-status');
+ const button=document.getElementById('ww-update-check');
+ const setStatus=s=>{if(label)label.textContent=s;};
+ function unsafe(){
+  try{return !!(window.WW_TARIFF?.hasUnsavedChanges?.()||window.WW_TARIFF?.isSaving?.()||window.WW_MODE_STATUS?.isBusy?.()||window.WW_HEATER_RELAY?.isBusy?.()||window.WW_HEATER_RELAY?.hasUnsavedChanges?.()||window.WW_NIGHT_PAUSE?.isBusy?.()||window.WW_NIGHT_PAUSE?.hasUnsavedChanges?.()||window.WW_TEMPERATURE_LIMIT?.isBusy?.()||window.WW_TEMPERATURE_LIMIT?.hasUnsavedChanges?.()||document.querySelector('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''));}
+  catch(_){return true;}
+ }
+ function banner(message){
+  let el=document.getElementById('ww-update-ready');
+  if(!el){el=document.createElement('div');el.id='ww-update-ready';el.setAttribute('role','status');const text=document.createElement('span'),action=document.createElement('button');text.className='ww-update-message';action.type='button';action.textContent='Update page';action.onclick=()=>apply(true);el.append(text,action);document.body.appendChild(el);}
+  el.querySelector('.ww-update-message').textContent=message;
+ }
+ function apply(manual=false){
+  if(!pending||reloading)return false;
+  if(unsafe()){banner('An update is ready. Save or discard your edits first.');return false;}
+  const url=new URL(location.href);
+  const attemptKey='watt-worth.update-attempt:'+pending;
+  let repeated=url.searchParams.get('v')===pending;
+  try{repeated=repeated||Date.now()-Number(sessionStorage.getItem(attemptKey)||0)<60000;}catch(_){}
+  if(repeated&&!manual){banner('An update is ready. Tap Update page to refresh.');return false;}
+  try{sessionStorage.setItem(attemptKey,String(Date.now()));}catch(_){}
+  url.searchParams.set('v',pending);
+  if(manual)url.searchParams.set('_ww_refresh',String(Date.now()));
+  reloading=true;
+  // Only replace this embedded page: keep the HA App session, dashboard route and hash.
+  location.replace(url.href);
+  return true;
+ }
+ async function check(manual=false){
+  if(checking||reloading||document.hidden&&!manual)return;
+  checking=true;if(button)button.disabled=true;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  try{
+   const url=new URL('version.json',location.href);url.searchParams.set('_',String(Date.now()));
+   const response=await fetch(url.href,{cache:'no-store',credentials:'same-origin',signal:controller.signal});
+   if(!response.ok)throw Error('Update manifest unavailable');
+   const data=await response.json();
+   if(typeof data.v!=='string'||! /^[a-zA-Z0-9._-]{1,80}$/.test(data.v))throw Error('Invalid version');
+   if(data.v===current){pending=null;document.getElementById('ww-update-ready')?.remove();setStatus('You’re up to date.');try{sessionStorage.removeItem('watt-worth.update-attempt:'+current);}catch(_){}return;}
+   pending=data.v;setStatus('An update is available.');apply(manual);
+  }catch(_){if(manual)setStatus('Unable to check right now. Try again later.');}
+  finally{clearTimeout(timer);checking=false;if(button)button.disabled=false;}
+ }
+ if(button)button.onclick=()=>check(true);
+ window.WW_UPDATES={check,apply,current};
+ check();setInterval(()=>{if(pending)apply();else check();},60000);
+ addEventListener('pageshow',()=>check());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+})();
+
+</script>
+<script>
+(() => {
+ const ENTITY='sensor.wifizhi_neng_ji_liang_hw_total_energy',names=['Off Peak','Shoulder','Peak'],colors=['#78cfc2','#f1c778','#c93f3f'];
+ const $=id=>document.getElementById(id),money=v=>new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD'}).format(v);
+ let period='day',offset=0,sequence=0,busy=false,loaded=null;
+ const cache=new Map();
+ function hass(){let w=window;for(let i=0;i<5;i++){try{const h=w.document.querySelector('home-assistant')?.hass;if(h?.callWS)return h;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ function parts(date,zone){return Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));}
+ function localDate(y,m,d,zone){
+  const target=Date.UTC(y,m-1,d),cal=new Date(target);let guess=target;
+  for(let i=0;i<4;i++){const p=parts(new Date(guess),zone),delta=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);if(!delta)break;guess+=delta;}
+  return {date:new Date(guess),year:cal.getUTCFullYear(),month:cal.getUTCMonth()+1,day:cal.getUTCDate()};
+ }
+ function plan(kind,shift,date,zone){
+  const p=parts(date,zone);let y=+p.year,m=+p.month,d=+p.day,start,end,count;
+  const today=new Date(Date.UTC(y,m-1,d));
+  if(kind==='day'){d+=shift;count=24;start=localDate(y,m,d,zone);end=localDate(y,m,d+1,zone);}
+  else if(kind==='week'){d-=((today.getUTCDay()+6)%7);d+=shift*7;count=7;start=localDate(y,m,d,zone);end=localDate(y,m,d+7,zone);}
+  else if(kind==='month'){m+=shift;start=localDate(y,m,1,zone);end=localDate(y,m+1,1,zone);count=new Date(Date.UTC(start.year,start.month,0)).getUTCDate();}
+  else{y+=shift;count=12;start=localDate(y,1,1,zone);end=localDate(y+1,1,1,zone);}
+  const bins=Array.from({length:count},(_,i)=>{
+   if(kind==='day')return {label:String(i).padStart(2,'0'),name:String(i).padStart(2,'0')+':00–'+String(i+1).padStart(2,'0')+':00',key:i};
+   const local=kind==='year'?localDate(start.year,i+1,1,zone):localDate(start.year,start.month,start.day+i,zone);
+   return {label:kind==='year'?new Intl.DateTimeFormat(window.WW_I18N?.locale()||'en-NZ',{month:'short',timeZone:zone}).format(local.date):kind==='week'?new Intl.DateTimeFormat(window.WW_I18N?.locale()||'en-NZ',{weekday:'short',timeZone:zone}).format(local.date):String(i+1),name:new Intl.DateTimeFormat(window.WW_I18N?.locale()||'en-NZ',{day:'numeric',month:kind==='year'?'long':'short',year:'numeric',timeZone:zone}).format(local.date),key:kind==='year'?i+1:local.year+'-'+local.month+'-'+local.day};
+  });
+  const fmt=dt=>new Intl.DateTimeFormat(window.WW_I18N?.locale()||'en-NZ',{day:'numeric',month:'short',year:'numeric',timeZone:zone}).format(dt);
+  const label=kind==='day'?fmt(start.date):kind==='month'?new Intl.DateTimeFormat(window.WW_I18N?.locale()||'en-NZ',{month:'long',year:'numeric',timeZone:zone}).format(start.date):kind==='year'?String(start.year):fmt(start.date)+' – '+fmt(new Date(+end.date-1));
+  return {kind,shift,start:start.date,end:end.date,bins,label,zone,key:kind+':'+start.date.toISOString()+':'+zone};
+ }
+ function compute(rows,range,profile,now=WW_FIVE_MINUTE.cutoff()){
+  const bins=range.bins.map(b=>({...b,kwh:0,cost:0,saved:0,byTier:[0,0,0],hasData:false}));
+  const end=new Date(Math.min(+range.end,+now)),ledger=WW_ENERGY_COST.ledger(rows,range.start,end,range.zone,profile);
+  if(!ledger)return {bins,hasData:false,kwh:0,cost:0,saved:0,recorded:0,expected:Math.max(0,Math.floor((end-range.start)/300000))};
+  for(const part of ledger.segments){const key=range.kind==='day'?part.hour:range.kind==='year'?part.month:part.year+'-'+part.month+'-'+part.day,bin=bins.find(b=>b.key===key);if(bin){bin.hasData=true;bin.kwh+=part.kwh;bin.cost+=part.cost;bin.saved+=part.saved;bin.byTier[part.tier]+=part.cost;}}
+  return {bins,hasData:true,...ledger.totals,recorded:ledger.records,expected:Math.max(0,Math.floor((end-range.start)/300000))};
+ }
+
+ function render(range,result,message){
+  $('ww-history-date').textContent=range.label;
+  $('ww-history-next').disabled=offset>=0;
+  document.querySelectorAll('[data-history-period]').forEach(b=>{const on=b.dataset.historyPeriod===period;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  $('ww-history-kwh').textContent=result?.hasData?result.kwh.toFixed(2)+' kWh':'--';
+  $('ww-history-cost').textContent=result?.hasData?money(result.cost):'--';
+  $('ww-history-saved').textContent=result?.hasData?money(result.saved):'--';
+  $('ww-history-chart-title').textContent=period==='day'?'Hourly electricity cost':period==='year'?'Monthly electricity cost':'Daily electricity cost';
+  $('ww-history-state').textContent=result?.hasData&&result.recorded<result.expected?'Five-minute records: '+result.recorded+'/'+result.expected+' · missing intervals excluded.':message;
+  const bins=result?.bins||range.bins.map(b=>({...b,hasData:false,byTier:[0,0,0]}));
+  const max=Math.max(...bins.filter(b=>b.hasData).map(b=>b.cost),0.01);
+  $('ww-history-bars').innerHTML=bins.map((b,i)=>{
+   const show=period==='day'?i%4===0||i===23:period==='month'?i===0||(i+1)%5===0||i===bins.length-1:true;
+   return '<div class="ww-history-column"><button type="button" class="ww-history-bar" data-history-bin="'+i+'" aria-label="'+b.name+': '+(b.hasData?money(b.cost):'No recorded data')+'" title="'+b.name+' · '+(b.hasData?money(b.cost)+' · '+b.kwh.toFixed(2)+' kWh':'No recorded data')+'">'+b.byTier.map((v,t)=>'<span style="height:'+(v/max*100)+'%;background:'+colors[t]+'"></span>').join('')+'</button><span class="ww-history-tick">'+(show?b.label:'')+'</span></div>';
+  }).join('');
+ }
+ async function load(force=false){
+  const h=hass(),zone=h?.config?.time_zone||'Pacific/Auckland',range=plan(period,offset,new Date(),zone),token=++sequence;
+  if(!h||!WW_TARIFF.isLoaded()){busy=false;loaded=null;render(range,null,'Waiting for Home Assistant and your saved rates.');return;}
+  if(period==='day'&&offset===0){
+   busy=true;render(range,null,'Loading recorded heater energy…');
+   try{await WW_TODAY_ENERGY.refresh(force);if(token!==sequence)return;const snapshot=WW_TODAY_ENERGY.getSnapshot();loaded=snapshot.state==='ready'?{range,rows:snapshot.rows}:null;render(range,loaded?compute(loaded.rows,range,WW_TARIFF.getProfile(),new Date(snapshot.end)):null,loaded?'Recorded heater energy · cost estimated at your saved rates':'No recorded energy for this period.');}
+   finally{if(token===sequence)busy=false;}return;
+  }
+  const cached=cache.get(range.key);
+  if(!force&&cached&&Date.now()-cached.time<300000){busy=false;loaded={range,rows:cached.rows};render(range,compute(cached.rows,range,WW_TARIFF.getProfile()),'Recorded heater energy · cost estimated at your saved rates');return;}
+  busy=true;render(range,null,'Loading recorded heater energy…');let timer;
+  try{
+   const data=await WW_FIVE_MINUTE.read(range.start,new Date(Math.min(+range.end,+WW_FIVE_MINUTE.cutoff())),force);
+   if(token!==sequence)return;
+   const rows=data?.[ENTITY];if(!Array.isArray(rows))throw Error('No recorded data');
+   loaded={range,rows};cache.set(range.key,{rows,time:Date.now()});if(cache.size>8)cache.delete(cache.keys().next().value);
+   const result=compute(rows,range,WW_TARIFF.getProfile());
+   render(range,result,result.hasData?'Recorded heater energy · cost estimated at your saved rates':'No recorded energy for this period.');
+  }catch(_){if(token===sequence){loaded=null;render(range,null,'History is unavailable. Check the energy sensor’s recording, then retry.');}}
+  finally{clearTimeout(timer);if(token===sequence)busy=false;}
+ }
+ function select(kind){if(!['day','week','month','year'].includes(kind))return;period=kind;offset=0;load();}
+ window.setHistoryPeriod=(_,kind)=>select(kind);
+ $('ww-history-prev').onclick=()=>{offset--;load();};
+ $('ww-history-next').onclick=()=>{if(offset<0){offset++;load();}};
+ $('ww-history-retry').onclick=()=>load(true);
+ addEventListener('ww-energy-updated',()=>{
+  if(period!=='day'||offset!==0||!WW_TARIFF.isLoaded())return;
+  const snapshot=WW_TODAY_ENERGY.getSnapshot(),zone=hass()?.config?.time_zone||'Pacific/Auckland',range=plan(period,offset,new Date(),zone);
+  loaded=snapshot.state==='ready'?{range,rows:snapshot.rows}:null;
+  render(range,loaded?compute(snapshot.rows,range,WW_TARIFF.getProfile(),new Date(snapshot.end)):null,loaded?'Recorded heater energy · cost estimated at your saved rates':'No recorded energy for this period.');
+ });
+ const switchPage=window.switchTab;
+ window.switchTab=function(tab){const result=switchPage.apply(this,arguments);if(tab==='history')load();return result;};
+ addEventListener('ww-tariffs-updated',()=>{if(loaded&&WW_TARIFF.isLoaded())render(loaded.range,compute(loaded.rows,loaded.range,WW_TARIFF.getProfile()),'Recorded heater energy · cost estimated at your saved rates');else if(!busy)load();});
+ setInterval(()=>{if(!document.hidden&&!$('view-history').classList.contains('hidden')&&!busy)load();},300000);
+ window.WW_HISTORY={plan,compute,select,move:n=>{offset=Math.min(0,offset+n);return load();},refresh:()=>load(true),repaint:()=>{const zone=hass()?.config?.time_zone||'Pacific/Auckland',range=plan(period,offset,new Date(),zone);if(loaded&&loaded.range.key===range.key&&WW_TARIFF.isLoaded())render(range,compute(loaded.rows,range,WW_TARIFF.getProfile()),'Recorded heater energy · cost estimated at your saved rates');else render(range,null,'Choose a period to load recorded heater energy.');}};
+ render(plan(period,offset,new Date(),'Pacific/Auckland'),null,'Choose a period to load recorded heater energy.');
+})();
+
+</script>
+<script>
+(() => {
+ const words={"Current temperature":"当前温度","Heater temperature limit":"热水器温度上限","Eco Ready only. At the upper temperature the heater turns off. After cooling by the restart difference, Eco Ready follows your saved tariffs and pause schedule again. Boost Now is unaffected.":"仅限制智能模式。达到上限时关闭供电；降温达到恢复温差后，再按电价和暂停时段规则运行。常开模式不受影响。","Upper temperature (°C, 55–70)":"温度上限（°C，55–70）","Restart difference (°C)":"恢复温差（°C）","Save temperature settings":"保存温度设置","Set an upper temperature to see the restart threshold.":"设置温度上限后显示恢复温度。","Select a working temperature sensor in Heater control entity first.":"请先在“热水器控制实体”中选择有效的温度传感器。","Temperature limit storage is unavailable. Eco remains off.":"温度上限存储异常，智能模式保持停机。","Temperature limit disabled. Eco follows your saved tariffs and pause schedule.":"温度上限已关闭，智能模式按保存的电价和暂停时段规则运行。","Temperature limit reached. Eco resumes after cooling by the configured restart difference.":"已达到温度上限，降温达到设定温差后恢复智能模式调度。","Temperature limit enabled for Eco Ready only. Boost Now is unaffected.":"温度上限已开启，仅限制智能模式，常开模式不受影响。","Temperature limit needs the updated backend to load once. Restart Home Assistant, then reload settings.":"温度上限需首次加载新版后台，重启 Home Assistant 后请重新读取设置。","Enter an upper temperature from 55 to 70 °C.":"请输入 55 至 70°C 之间的温度上限。","Enter a restart difference above 0 and up to 20 °C, below the upper temperature.":"恢复温差须大于 0°C、不超过 20°C，并低于温度上限。","Set an upper temperature before enabling the limit.":"请先设置温度上限再启用。","Could not save temperature settings. Your previous setting is retained. Reload and try again.":"未能保存温度设置，原设置保留。请重新读取后重试。","Discard unsaved temperature settings?":"放弃尚未保存的温度设置？","Heater temperature sensor":"热水器温度传感器","Optional. Select the heater’s temperature sensor. This setting does not change heater control.":"可选。请选择热水器的温度传感器。此设置不会改变热水器控制策略。","Temperature settings need the updated backend to load once. Restart Home Assistant to enable this field.":"温度实体设置需要首次加载新版后台，重启 Home Assistant 后可启用此字段。","Select an existing temperature sensor or leave the field empty.":"请选择存在的温度传感器，或留空取消配置。","Collecting yesterday’s available energy records and your saved rates.":"正在取得昨日可用电量记录和已保存的电价。","Loading yesterday’s available energy records…":"正在读取昨日可用电量记录…","Waiting for yesterday’s available energy records.":"等待取得昨日可用电量记录。","No valid energy records for yesterday. Projections are unavailable.":"昨日没有有效电量记录，暂时无法推算。","Heater control entity":"热水器控制实体","Select the relay switch that controls the hot water heater.":"选择用于控制热水器供电的继电器开关实体。","Switch entity":"开关实体","Saving changes the control target for all accounts. The next smart-mode check uses this switch. The previous switch is left in its current state. Energy, power and current sensors are configured separately.":"保存后，所有账号使用此控制实体；智能模式下一次检查时使用新开关。原开关保持当前状态。电量、功率和电流传感器另行配置。","Heater relay saved.":"热水器控制实体已保存。","Heater relay settings loaded.":"已读取热水器控制实体设置。","Select an available switch entity.":"请选择存在且可用的 switch 开关实体。","Could not load heater relay settings. Try again.":"无法读取热水器控制实体，请重试。","Could not save the heater relay. Reload settings and try again.":"未能保存控制实体，原设置保留。请重新读取后重试。","Settings changed on another device. Reload and try again.":"其他设备已修改设置，请重新读取后再保存。","Discard unsaved heater relay edits?":"放弃尚未保存的控制实体修改？","Finish changing the heater mode before saving.":"请等待热水器模式切换完成后再保存。","Default: 0–5. Edit the hours as needed; an end earlier than the start means the next day. Save times without changing the switch, or toggle to save and enable or disable together.":"默认0–5点，可自行修改。结束时间早于开始时间表示跨午夜。可单独保存时间，也可点击开关一并保存并启用或关闭。","Save times":"保存时间","Connect to Home Assistant to load pause settings.":"请连接 Home Assistant 后读取暂停时段设置。","Pause settings are unavailable. Try again.":"无法读取暂停时段设置，请重试。","Pause enabled. Eco Ready stays off during the saved period. Boost Now is unaffected.":"暂停已开启：智能模式在保存的时段内停机，常开模式不受影响。","Pause disabled. Eco Ready follows your saved tariff schedule.":"暂停已关闭：智能模式完全按保存的电价规则运行。","Discard unsaved pause times?":"放弃尚未保存的暂停时间？","Invalid pause times. Use hours 0–24 or HH:MM.":"时间格式不正确，请输入0至24的小时数，或使用HH:MM。","Start and end must be different; start must be before 24.":"开始与结束时间不能相同，开始时间必须早于24点。","Eco pause schedule":"智能模式暂停时段","When enabled, Eco Ready turns the heater off during your saved pause period. When disabled, or outside that period, Eco Ready follows your saved tariff schedule. Boost Now is unaffected.":"开启后，智能模式在保存的暂停时段内关闭热水器；关闭此开关或处于暂停时段外，则完全按电价规则运行。常开模式不受影响。","Enabled":"已开启","Disabled":"已关闭","Connect to Home Assistant to load night-pause settings.":"请连接 Home Assistant 后读取凌晨停机设置。","Saved in Home Assistant. Applies only to Eco Ready.":"设置保存在 Home Assistant，仅作用于智能模式。","You can view this setting, but do not have permission to change it.":"你可以查看此设置，但没有修改权限。","New server code must be loaded once. Restart Home Assistant, then reload this page.":"首次使用需要加载新的后台代码，请重启一次 Home Assistant 后重新读取。","Night-pause settings are unavailable. Try again.":"无法读取凌晨停机设置，请重试。","Saving…":"正在保存…","Night pause enabled. Eco Ready will stop heating from 00:00 to 05:00. Boost Now is unaffected.":"凌晨停机已开启：智能模式在0–5点停止加热，常开模式不受影响。","Night pause disabled. Eco Ready follows your saved tariff schedule.":"凌晨停机已关闭：智能模式恢复按保存的电价时段控制。","Could not save. Your previous setting is retained. Reload settings and try again.":"未能保存，原设置保留。请重新读取设置后重试。","Reload settings":"重新读取设置","Peak-start reporting allowance":"高峰开始后的上报容差","For estimates only, the first 15 minutes after each transition into Peak are assigned to the preceding non-Peak tier and its price. With the default schedule, 07:00–07:15 uses Off Peak and 17:00–17:15 uses Shoulder; Peak accounting starts at 07:15 and 17:15. Heater control still switches at the saved schedule boundaries. This allowance approximates reporting delays; it does not change the electricity retailer’s rates or prove the actual time of consumption.":"仅用于估算：每次从非高峰切入高峰后，前15分钟按前一档类别和价格归属。默认规则下，7:00–7:15按低谷，17:00–17:15按平段；7:15和17:15起计入高峰。热水器仍在原定时段边界切换。此容差用于近似补偿数据上报延迟，不改变电力公司的实际电价，也不能证明电量实际发生的时间。","Password changes require HTTPS. Open the secure page, sign in, and the password form will open automatically.":"修改密码需要使用 HTTPS。请打开安全页面并登录，随后会自动打开修改密码表单。","Open secure password page":"打开安全修改页面","Password changed successfully.":"密码修改成功。","Show":"显示","Hide":"隐藏","Show password":"显示密码","Hide password":"隐藏密码","Username or password is incorrect. Please try again.":"用户名或密码不正确，请重新输入。","Verification code is incorrect or expired. Please try again.":"验证码不正确或已过期，请重试。","Open secure login in a new tab":"在新标签页打开安全登录","Log in securely with HTTPS":"通过 HTTPS 安全登录","Use the current HA account":"使用当前 HA 已登录账号","This address uses HTTP. Use HTTPS to enter your username and password, or continue with the current HA account.":"当前地址使用 HTTP。请输入账号密码前先切换到 HTTPS，或使用当前 HA 已登录账号继续。","Use your Home Assistant credentials within Watt Worth. Signing out or switching here changes only the Watt Worth session; the outer Home Assistant App stays signed in.":"在 Watt Worth 内使用 Home Assistant 账号登录。这里登出或切换账号只改变 Watt Worth 的登录会话，外层 Home Assistant App 保持登录。","Use your Home Assistant account.":"请使用你的 Home Assistant 账号。","Current password":"当前密码","New password":"新密码","Confirm new password":"再次输入新密码","Username":"用户名","Password":"密码","Verification code":"验证码","Verification method":"验证方式","Start again":"重新开始","Connecting…":"正在连接…","Try again":"重试","Signing in…":"正在登录…","Could not start sign-in. Try again.":"无法启动登录，请重试。","Sign-in failed. Check your details and try again.":"登录失败，请检查输入并重试。","Sign-in could not be completed. Try again.":"未能完成登录，请重试。","Open Watt Worth using your HTTPS address to sign in.":"请通过 HTTPS 地址打开 Watt Worth 后登录。","Open Watt Worth using your HTTPS address to change your password.":"请通过 HTTPS 地址打开 Watt Worth 后修改密码。","The new passwords do not match.":"两次输入的新密码不一致。","Changing password…":"正在修改密码…","Password changed.":"密码已修改。","The current password is incorrect.":"当前密码不正确。","This account does not have a local Home Assistant password.":"此账号没有本地 Home Assistant 密码。","The result was not confirmed. Check your new password before retrying.":"尚未确认结果，请先检查新密码再重试。","Password change failed. Try again.":"修改密码失败，请重试。","Sign out of Watt Worth and return to its login page?":"要登出 Watt Worth 并返回其登录页面吗？","Could not sign out. Check your connection and try again.":"未能登出，请检查连接后重试。","Account":"账号","Not signed in":"未登录","Log in":"登录","Log out":"登出","Switch account":"切换账号","Change password":"修改密码","Cancel":"取消","Continue":"继续","Checking your session…":"正在检查登录状态…","Signed in to Home Assistant":"已登录 Home Assistant","Home Assistant is disconnected. Reconnect before managing your account.":"Home Assistant连接已断开，请重新连接后管理账号。","Account actions use your Home Assistant account. To switch accounts, sign out and choose another account on the login screen. Password changes open Home Assistant Security.":"这里管理的是你的 Home Assistant 账号。切换账号时先登出，再在登录界面选择其他账号。修改密码将打开 Home Assistant 的账号安全页。","Sign out of this Home Assistant session?":"要登出当前 Home Assistant 登录会话吗？","Sign out first, then choose another account on the Home Assistant login screen.":"将先登出当前账号，然后在 Home Assistant 登录界面选择其他账号。","You have unsaved tariff edits. Continue and discard them?":"电价设置尚未保存，是否放弃修改并继续？","Opening Home Assistant login…":"正在打开 Home Assistant 登录界面…","Opening Home Assistant Security…":"正在打开 Home Assistant 账号安全页…","Signing out through Home Assistant…":"正在通过 Home Assistant 登出…","Enter an hour from 0 to 24, or HH:MM for minutes.":"请输入0至24的小时数；需要分钟时可使用HH:MM。","Cover the full day from 0 to 24 without gaps or overlaps.":"请完整覆盖0至24时，不要留空或重叠。","Save":"保存","Start":"开始","End":"结束","Tier":"类别","Prices by color":"按颜色设置电价","Set one price for each color. Every period of that type uses this price after saving.":"每种颜色设置一个电价，保存后所有同类时间段统一使用该价格。","Start · End · Tier":"开始 · 结束 · 类别","One daily schedule applies throughout the year. Defaults: Peak 44.56¢ · Shoulder 26.18¢ · Off Peak 24.34¢/kWh. You can customize the prices and time periods.":"全年使用同一套每日时段。默认：高峰44.56¢、平段26.18¢、低谷24.34¢/kWh。可自定义电价和时间段。","Some saved periods of the same color have different prices. The first price is shown; saving will apply it to all periods of that color.":"已保存的同色时间段价格不一致。这里显示第一个价格，保存后会统一应用至所有同色时间段。","Enter a price from 0 to 1000 cents/kWh for each color.":"请为每种颜色输入0至1000分/kWh的电价。","Language": "语言", "Choose the display language for this device.": "选择此设备的显示语言。", "Your language preference is saved on this device.": "语言选择会保存在此设备上。", "Dashboard": "仪表盘", "History": "历史记录", "Rates": "电价", "Settings": "设置", "NZ · PREVIEW": "新西兰 · 预览", "Hot Water": "热水", "Cylinder": "储水罐", "Hot Water Cylinder": "热水器", "Eco Ready": "智能模式", "Boost Now": "常开模式", "Today’s heater energy": "今日热水器用电量", "Loading today’s usage…": "正在读取今日用电量…", "Since 00:00 · latest available HA statistics": "从零点累计 · 最新可用统计", "No recorded energy data for today yet.": "今天暂时没有电量记录。", "Today’s usage is unavailable. Check the energy sensor’s recording.": "无法读取今日用电量，请检查电量传感器的历史记录。", "Connect to Home Assistant to load today’s usage.": "请连接 Home Assistant 后读取今日用电量。", "Heating Status": "加热状态", "Control mode": "控制模式", "Measured current": "实时电流", "Measured power": "实时功率", "Off": "关闭", "OFF": "关闭", "Heating": "正在加热", "HEATING": "正在加热", "Standby": "待机", "STANDBY": "待机", "Unavailable": "不可用", "UNAVAILABLE": "不可用", "Powered on": "已通电", "POWERED ON": "已通电", "Off · Smart disabled": "已关闭 · 自动模式停用", "Automatic mode: Peak off; Shoulder and Off Peak on. Uses your saved Watt Worth time periods.": "自动模式：高峰关闭，平段和低谷开启。按照已保存的 Watt Worth 时段运行。", "Always-on mode. Smart scheduling is disabled.": "常开模式：热水器保持开启，自动时段调度已停用。", "The heater is off and smart scheduling is disabled.": "热水器已关闭，自动时段调度已停用。", "Connect through Home Assistant to read the heater state.": "请通过 Home Assistant 连接后读取热水器状态。", "24h tariff · local time": "24小时电价 · 当地时间", "Edit rates & times": "编辑电价与时段", "Off Peak": "低谷", "Off-Peak": "低谷", "Shoulder": "平段", "Peak": "高峰", "Estimated Savings Today": "今日估算节省", "About these estimates": "查看估算说明", "estimated saving": "估算节省", "Collecting data": "正在收集数据", "Projected savings · based on yesterday": "按昨日效果推算节省", "Yesterday": "昨日", "This month": "本月", "This year": "全年", "Waiting for yesterday’s available energy records.": "等待取得昨日可用电量记录。", "Loading yesterday’s complete energy records…": "正在读取昨日完整电量记录…", "Collecting yesterday’s complete energy records and your saved rates.": "正在收集昨日完整电量记录和已保存的电价。", "Yesterday’s energy data is insufficient for a projection.": "昨日电量记录不足，暂时无法推算。", "Yesterday’s records are incomplete. Projections will appear when a full day is available.": "昨日记录不完整，取得完整一天的数据后才会显示推算结果。", "Yesterday’s usage is unavailable. Projections cannot be calculated yet.": "无法读取昨日用电量，暂时不能推算。", "Connect to Home Assistant to load yesterday’s usage.": "请连接 Home Assistant 后读取昨日用电量。", "Estimated saving. See Settings for calculation rules.": "这是估算节省，计算规则请查看设置页面。", "Load your saved tariff settings through Home Assistant to estimate savings.": "请通过 Home Assistant 读取已保存的电价后计算估算节省。", "Waiting for today’s recorded heater energy. No savings estimate is available yet.": "正在等待今日热水器电量记录，暂时无法估算节省。", "Not enough recorded energy data to estimate savings.": "电量记录不足，无法估算节省。", "Electricity Records": "用电记录", "Usage History": "用电历史", "Day": "日", "Week": "周", "Month": "月", "Year": "年", "Recorded usage": "已记录用电量", "Estimated cost": "估算电费", "Estimated savings": "估算节省", "Hourly electricity cost": "每小时电费", "Daily electricity cost": "每日电费", "Monthly electricity cost": "每月电费", "Recorded heater energy · cost estimated at your saved rates": "热水器实际电量记录 · 按已保存电价估算费用", "Choose a period to load recorded heater energy.": "请选择周期以读取热水器用电记录。", "Waiting for Home Assistant and your saved rates.": "正在等待 Home Assistant 和已保存的电价。", "Loading recorded heater energy…": "正在读取热水器用电记录…", "No recorded energy for this period.": "此周期没有用电记录。", "History is unavailable. Check the energy sensor’s recording, then retry.": "无法读取历史记录，请检查电量传感器的记录后重试。", "No recorded data": "无记录", "Refresh": "刷新", "Previous period": "上一周期", "Next period": "下一周期", "Electricity cost chart": "电费柱状图", "Rates & time settings": "电价与时段设置", "Prices are in cents/kWh, including GST, network charges and estimated losses. Fixed daily charges are excluded.": "电价单位为分/千瓦时，包含已计入的消费税、网络费用和估算损耗，不包含固定日费。", "One daily schedule applies throughout the year. Defaults: Peak 44.56¢ · Shoulder 26.18¢ · Off Peak 24.34¢/kWh. You can customize every period.": "全年使用同一张每日时段表。默认每度电：高峰44.56分、平段26.18分、低谷24.34分。每个时段都可以自定义。", "Energy periods": "用电时段", "Cover the full day from 00:00 to 24:00 without gaps or overlaps.": "请完整覆盖00:00至24:00，不要留空或重叠。", "Start · End · Tier · Price (¢/kWh)": "开始 · 结束 · 档位 · 电价（分/度）", "Add period": "添加时段", "Save to Home Assistant": "保存到 Home Assistant", "Reload": "重新读取", "Restore defaults": "恢复默认", "Loading…": "正在读取…", "Eco Ready follows this saved schedule: Peak turns the heater off; Shoulder and Off Peak turn it on. Boost Now keeps the heater on. Changing the time or tier applies to automatic control after saving; changing only the price does not change its tier.": "智能模式按照此时间表运行：高峰关闭热水器，平段和低谷开启；常开模式保持开启。修改时间或档位并保存后会用于自动控制，单独修改价格不会改变档位。", "Use HH:MM, from 00:00 to 24:00.": "请使用HH:MM格式，范围为00:00至24:00。", "Enter all six prices.": "请填写全部电价。", "Maximum 24 periods.": "最多可以设置24个时段。", "Open through Home Assistant to load and save shared settings.": "请通过 Home Assistant 打开页面，以读取和保存共享设置。", "Default rates loaded. Customize and save when ready.": "已读取默认电价，可以自定义后保存。", "Your saved settings loaded.": "已读取您保存的设置。", "Default rates loaded. Customize and save when ready. An administrator can edit shared prices.": "已读取默认电价。管理员可以修改共享电价。", "Your saved settings loaded. An administrator can edit shared prices.": "已读取您保存的设置。管理员可以修改共享电价。", "Tariff service unavailable. Restart HA after the update, then press Reload. Defaults are shown only; nothing has been saved.": "电价服务不可用。若刚更新过后台程序，请重启HA后重新读取。目前仅展示默认值，尚未保存。", "Defaults restored in the editor. Press Save to apply.": "编辑器已恢复默认值，点击保存后才会生效。", "Saving to Home Assistant…": "正在保存到 Home Assistant…", "Saved to Home Assistant. These rates survive restart and are shared across devices.": "已保存到 Home Assistant，重启后保留，并在各设备间共享。", "Save failed. Your edits are retained.": "保存失败，您编辑的内容已保留。", "Another device changed the rates. Reload before saving.": "其他设备已修改电价，请重新读取后再保存。", "Periods must cover 00:00–24:00 without gaps or overlaps": "时段必须完整覆盖00:00至24:00，不能留空或重叠。", "Use between 1 and 24 periods": "请设置1至24个时段。", "Rates must be between 0 and 1000 cents/kWh": "电价必须在0至1000分/千瓦时之间。", "Could not save rates. Previous settings are retained.": "无法保存电价，原有设置已保留。", "Discard unsaved tariff edits?": "放弃尚未保存的电价修改吗？", "Home Assistant did not respond.": "Home Assistant 未响应。", "Home Assistant did not respond. Refresh to check the current mode.": "Home Assistant 未响应，请刷新后确认当前模式。", "Home Assistant or heater configuration is unavailable.": "Home Assistant 或热水器配置不可用。", "The heater or saved schedule is unavailable.": "热水器或已保存的时间表不可用。", "Smart scheduler is unavailable.": "智能调度服务不可用。", "The schedule exceeds the Home Assistant storage limit.": "时间表超出了 Home Assistant 的存储长度限制。", "The saved mode could not be confirmed.": "无法确认模式是否保存成功。", "The requested mode could not be confirmed.": "无法确认所选模式是否生效。", "Mode change failed. Check the current state.": "模式切换失败，请确认当前状态。", "Eco Ready · Automatic time-of-use control enabled": "智能模式 · 已启用分时自动控制", "Boost · Always-on mode enabled": "常开模式 · 已启用持续供电", "Automatic: Peak off; Shoulder and Off Peak on": "自动模式：高峰关闭，平段和低谷开启", "Always on · shared with Kinetic": "常开模式 · 与Kinetic共享", "Wellington Smart Home": "惠灵顿智能家居", "Device Integrations": "设备集成", "Hot Water Cylinder Relay": "热水器继电器", "Shelly Pro 1PM · Connected": "Shelly Pro 1PM · 已连接", "Tesla Wall Connector": "特斯拉壁挂式充电器", "Gen 3 Wallbox · Connected": "第三代壁挂式充电器 · 已连接", "Solar Inverter": "太阳能逆变器", "Fronius Primo 5.0 · Connected": "Fronius Primo 5.0 · 已连接", "Preferences": "偏好设置", "Peak Rate Advance Warnings": "高峰电价提前提醒", "15m before": "提前15分钟", "Lines Company Ripple Override": "电网纹波控制覆盖", "Auto Handshake": "自动协商", "Notifications configured": "已设置通知", "Ripple protection verified": "已确认纹波保护", "Estimates & calculation rules": "估算说明与计算规则", "All savings shown are estimates. Please use your own electricity bills to check your actual costs and savings.": "所有显示的节省金额均为估算。实际费用及节省金额，请以您自己的电费账单为准。", "What the amounts mean": "金额的含义", "All displayed savings and projections are estimates, not verified reductions on your electricity bill. Actual costs and savings should be checked against your own bills.": "所有节省金额和推算结果都是估算，并非已核实的账单减少金额。实际费用和节省请以您自己的账单为准。", "Energy source": "电量来源", "Recorded hot-water-cylinder energy from Home Assistant, in kWh. Today starts at 00:00 in your Home Assistant time zone. Statistics may lag by a few minutes.": "读取Home Assistant记录的热水器电量，单位为千瓦时。今日从HA所在时区的零点开始累计，统计可能延迟几分钟。", "Time-of-use cost": "分时用电费用", "Recorded energy in each five-minute interval × the price for that time, summed for the day. Where an edited time boundary falls inside an interval, energy is spread proportionally across that interval.": "将每个五分钟区间记录的电量乘以对应时段电价后累加。若自定义时段边界落在区间内部，则按时间比例分摊电量。", "Comparison cost": "对比费用", "The same recorded energy charged entirely at your highest configured Peak price. If there is no Peak period, the highest configured price is used. This is a hypothetical comparison, not a record of your previous habits.": "假设同样的已记录电量全部按设置中最高的高峰电价计费；未设置高峰档位时，使用已设置的最高电价。这是假设对比，并非您过去实际用电习惯的记录。", "Estimated saving": "估算节省", "Comparison cost minus time-of-use cost. A negative amount means the configured comparison is cheaper; it is not hidden or converted to zero.": "对比费用减去分时用电费用。负数表示所设对比方案更便宜，负数结果不会被隐藏或改为零。", "Prices and exclusions": "电价及不包含的费用", "Calculations use your currently saved daily rates, including any GST, network costs and losses you have included in those rates. Changing the rates recalculates the estimates. Fixed daily fees, solar export credits, discounts and other invoice adjustments are not separately included.": "计算使用当前保存的每日电价，包含您已计入单价的消费税、网络费用和损耗。修改电价会重新计算估算金额。固定日费、太阳能上网收入、折扣及其他账单调整不单独计入。", "Monthly projection": "本月推算", "Yesterday’s estimated saving × the number of days in the current calendar month. This projects the whole month, not only the days remaining, and is not savings already achieved.": "昨日估算节省乘以当月实际天数。推算覆盖整个月，并非只计算剩余天数，也不代表已经实现的节省。", "Yearly projection": "全年推算", "Yesterday’s estimated saving × 365 days, or 366 in a leap year. This projects the whole year, not only the days remaining.": "昨日估算节省乘以365天，闰年乘以366天。推算覆盖全年，并非只计算剩余天数。", "Projection assumptions": "推算假设", "The estimated saving from yesterday’s available records repeats every day at your currently saved prices. Partial records may understate or bias projections. Weather, demand and future prices can change results. No saving is guaranteed.": "假设每天重复昨日已取得记录对应的估算节省，使用当前保存电价。部分记录可能使推算偏低或产生偏差；天气、需求和未来电价等也会改变结果，不保证节省金额。", "Missing records": "记录缺失", "Projections use yesterday’s available valid five-minute records. Missing intervals are excluded, with no zero filling or scaling to a full day. Data coverage is shown, accounting for daylight-saving day lengths. No valid records means --.": "推算使用昨日取得的有效五分钟记录，缺失时段跳过，不补零，也不按覆盖率放大至全天。页面显示数据覆盖率，并考虑夏令时日长变化。没有有效记录时显示“--”。", "History cost estimates": "历史电费估算", "Dashboard and History use the same five-minute heater energy records and calculation ledger. Today uses a shared snapshot and five-minute cutoff on both pages. History groups those records into hourly, daily or monthly bars. Costs use your currently saved rates. Older five-minute records may have been purged by HA; missing records are excluded and never replaced with hourly estimates. The app does not reconstruct deleted records or verify invoices.": "仪表盘和历史记录共用五分钟电量数据与计算逻辑，今天还共用同一份数据快照和五分钟截止时间。历史页面再按小时、日或月合并。费用按当前保存电价回算。较早的五分钟记录可能已被HA清理；缺失记录会排除，不会混用小时估算补齐，也不会还原已删除记录或核验账单。", "Other preview cards": "其他预览内容", "Remaining settings preview content may contain sample data unless specifically connected to real data. Those sample values are not part of the real heater history or savings calculation.": "剩余设置预览内容若未明确接入真实数据，可能仍包含示例。这些示例不参与热水器真实历史统计或节省计算。", "Yesterday’s calculation basis will appear here when valid records are available.": "取得昨日有效记录后，此处会显示最新推算依据及数据覆盖率。", "App updates": "页面更新", "Page improvements load automatically when you have no unsaved edits. No Home Assistant restart is needed for page updates.": "没有未保存的编辑时，页面会自动加载新版。网页更新不需要重启Home Assistant。", "Check for updates": "检查更新", "Checking for updates…": "正在检查更新…", "You’re up to date.": "当前已是最新版本。", "An update is available.": "有可用更新。", "Unable to check right now. Try again later.": "暂时无法检查更新，请稍后重试。", "Update page": "更新页面", "An update is ready. Save or discard your edits first.": "新版已就绪，请先保存或放弃尚未保存的编辑。", "An update is ready. Tap Update page to refresh.": "新版已就绪，请点击“更新页面”重新加载。", "Return to your smart home dashboard.": "返回智能家居仪表盘。", "Return to Kinetic": "返回 Kinetic"};
+ const storageKey='wattWorth.language';
+ let language='en';try{if(localStorage.getItem(storageKey)==='zh')language='zh';}catch(_){}
+ const textSources=new WeakMap(),attributeSources=new WeakMap();
+ let observer,queued=false;
+ function t(input){
+  const source=String(input??''),plain=source.trim();if(language!=='zh'||!plain)return source;
+  let output=words[plain];
+  if(output===undefined){
+   const rules=[
+    [/^Current temperature: (.+)$/,m=>'当前温度：'+m[1]],
+    [/^Restart at ([\d.]+) °C\. Tariff and pause rules still apply\.$/,m=>'降至 '+m[1]+'°C 后恢复，仍遵循电价和暂停规则。'],
+    [/^Based on yesterday · (.+) · valid records (\d+)\/(\d+) \(([\d.]+)% coverage\)\. Missing intervals excluded; no full-day scaling\.$/,m=>'依据昨日记录 · '+m[1]+' · 有效记录 '+m[2]+'/'+m[3]+'（覆盖 '+m[4]+'%）。缺失时段不计入，不放大至全天。'],
+    [/^Latest projection basis: (.+) · (.+) kWh recorded · (.+) estimated saving at the currently saved rates\. Valid records (\d+)\/(\d+) \(([\d.]+)% coverage\)\. Missing intervals excluded; no full-day scaling\.$/,m=>'最新推算依据：'+m[1]+' · 已记录'+m[2]+'度电 · 按当前保存电价估算节省'+m[3]+'。有效记录 '+m[4]+'/'+m[5]+'（覆盖 '+m[6]+'%）。缺失时段不计入，不放大至全天。'],
+    [/^Five-minute records: (\d+)\/(\d+) · missing intervals excluded\.$/,m=>'五分钟记录：'+m[1]+'/'+m[2]+' · 缺失时段不计入'],
+    [/^Demo grid: ([\d.]+)% Clean$/,m=>'示例电网：清洁能源 '+m[1]+'%'],
+    [/^([\d.]+)% lower cost$/,m=>'费用降低 '+m[1]+'%'],
+    [/^\+?([\d.]+)% higher cost$/,m=>'费用增加 '+m[1]+'%'],
+    [/^This month · (\d+) days$/,m=>'本月 · '+m[1]+'天'],
+    [/^This year · (\d+) days$/,m=>'全年 · '+m[1]+'天'],
+    [/^Based on yesterday · (.+)$/,m=>'依据昨日记录 · '+m[1]],
+    [/^Current time (.+)$/,m=>'当前时间 '+m[1]],
+    [/^Period (\d+) start$/,m=>'时段'+m[1]+'开始时间'],
+    [/^Period (\d+) end$/,m=>'时段'+m[1]+'结束时间'],
+    [/^Period (\d+) tier$/,m=>'时段'+m[1]+'档位'],
+    [/^Period (\d+) cents per kWh$/,m=>'时段'+m[1]+'电价（分/度）'],
+    [/^Remove period (\d+)$/,m=>'删除时段'+m[1]],
+    [/^Latest projection basis: (.+) · (.+) kWh recorded · (.+) estimated saving at the currently saved rates\.$/,m=>'最新推算依据：'+m[1]+' · 已记录'+m[2]+'度电 · 按当前保存电价估算节省'+m[3]+'。']
+   ];
+   for(const [pattern,replace] of rules){const match=plain.match(pattern);if(match){output=replace(match);break;}}
+   if(output===undefined){
+    output=plain.replace(/\bOff Peak\b/g,'低谷').replace(/\bShoulder\b/g,'平段').replace(/\bPeak\b/g,'高峰').replace(/No recorded data/g,'无记录');
+   }
+  }
+  return source.replace(plain,output);
+ }
+ function excluded(el){return !el||!!el.closest('script,style,textarea,[data-no-i18n],[data-ww-language],.material-symbols-outlined');}
+ function translateNode(node){
+  if(excluded(node.parentElement))return;
+  const old=textSources.get(node),source=old&&node.nodeValue===old.last?old.source:node.nodeValue,next=t(source);
+  textSources.set(node,{source,last:next});if(node.nodeValue!==next)node.nodeValue=next;
+ }
+ function translateAttributes(el){
+  if(excluded(el))return;
+  let records=attributeSources.get(el);if(!records){records={};attributeSources.set(el,records);}
+  for(const name of ['title','aria-label','placeholder']){
+   if(!el.hasAttribute(name))continue;
+   const value=el.getAttribute(name),old=records[name],source=old&&value===old.last?old.source:value,next=t(source);
+   records[name]={source,last:next};if(value!==next)el.setAttribute(name,next);
+  }
+ }
+ function observe(){observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});}
+ function apply(){
+  queued=false;observer?.disconnect();
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+  while(node=walker.nextNode())translateNode(node);
+  document.querySelectorAll('[title],[aria-label],[placeholder]').forEach(translateAttributes);
+  document.documentElement.lang=language==='zh'?'zh-CN':'en';
+  document.title=language==='zh'?'Watt Worth · 热水器':'Watt Worth · Hot Water';
+  document.querySelectorAll('[data-ww-language]').forEach(button=>{const active=button.dataset.wwLanguage===language;button.classList.toggle('on',active);button.setAttribute('aria-pressed',String(active));});
+  observe();
+ }
+ function setLanguage(value){
+  if(!['en','zh'].includes(value))return;
+  language=value;try{localStorage.setItem(storageKey,language);}catch(_){}
+  window.WW_HISTORY?.repaint?.();apply();
+  window.dispatchEvent(new CustomEvent('ww-language-changed',{detail:{language}}));
+ }
+ observer=new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(apply);}});
+ document.querySelectorAll('[data-ww-language]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.wwLanguage)));
+ window.WW_I18N={t,setLanguage,getLanguage:()=>language,locale:()=>language==='zh'?'zh-CN':'en-NZ',apply};
+ window.WW_HISTORY?.repaint?.();apply();
+})();
+
+</script>
+
+<dialog id="ww-account-confirm" aria-labelledby="ww-account-confirm-title" aria-describedby="ww-account-confirm-text">
+<h2 id="ww-account-confirm-title">Log out</h2><p id="ww-account-confirm-text"></p>
+<div class="ww-account-dialog-actions"><button type="button" id="ww-account-cancel">Cancel</button><button type="button" id="ww-account-proceed">Continue</button></div>
+</dialog>
+
+
+
+
+
+<section id="ww-login-screen" aria-labelledby="ww-login-title">
+<div class="ww-login-card"><div class="ww-login-brand"><span aria-hidden="true">ϟ</span><strong>Watt Worth</strong></div>
+<h1 id="ww-login-title">Log in</h1><p>Use your Home Assistant account.</p>
+<form id="ww-login-form"><div id="ww-login-fields"></div><p id="ww-login-status" role="status" aria-live="polite"></p><button id="ww-login-submit" type="submit">Log in</button></form>
+<button id="ww-login-retry" type="button">Start again</button><div id="ww-login-recovery"><a id="ww-login-https" href="https://ha.120426.top/local/watt-worth/index.html" target="_blank" rel="noopener noreferrer">Open secure login in a new tab</a><button id="ww-login-parent" type="button" hidden>Use the current HA account</button></div>
+</div></section>
+<dialog id="ww-password-dialog" aria-labelledby="ww-password-title"><h2 id="ww-password-title">Change password</h2>
+<div id="ww-password-secure-entry" hidden><p>Password changes require HTTPS. Open the secure page, sign in, and the password form will open automatically.</p><a id="ww-password-secure-link" href="https://ha.120426.top/local/watt-worth/index.html?ww-action=password" target="_blank" rel="noopener noreferrer">Open secure password page</a><button id="ww-password-secure-cancel" type="button">Cancel</button></div><form id="ww-password-form"><label>Current password<span class="ww-password-field"><input id="ww-password-current" type="password" autocomplete="current-password" required><button type="button" class="ww-password-toggle" data-password-toggle="ww-password-current" aria-label="Show password" aria-pressed="false">Show</button></span></label><label>New password<span class="ww-password-field"><input id="ww-password-new" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="ww-password-toggle" data-password-toggle="ww-password-new" aria-label="Show password" aria-pressed="false">Show</button></span></label><label>Confirm new password<span class="ww-password-field"><input id="ww-password-repeat" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="ww-password-toggle" data-password-toggle="ww-password-repeat" aria-label="Show password" aria-pressed="false">Show</button></span></label><p id="ww-password-status" role="status" aria-live="polite"></p><div class="ww-password-actions"><button id="ww-password-cancel" type="button">Cancel</button><button id="ww-password-submit" type="submit">Change password</button></div></form></dialog>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),tr=s=>window.WW_I18N?.t(s)||s,S=WW_SESSION,login=$('ww-login-form'),fields=$('ww-login-fields'),status=$('ww-login-status'),submit=$('ww-login-submit'),dialog=$('ww-password-dialog'),confirm=$('ww-account-confirm');let flow=null,working=false,identity=null;
+ const say=(s,error=false)=>{status.textContent=tr(s);status.dataset.error=String(error);},secure=()=>isSecureContext&&location.protocol==='https:';
+ function current(){return S.current();}
+ async function call(h,msg){let timer;try{return await Promise.race([h.callWS(msg),new Promise((_,reject)=>{timer=setTimeout(()=>reject({code:'timeout'}),15000);})]);}finally{clearTimeout(timer);}}
+ function paint(){const h=current(),ok=!!h?.user&&h.connection?.connected!==false;$('ww-account-name').textContent=h?.user?.name||tr('Not signed in');$('ww-account-session').textContent=tr(ok?'Signed in to Home Assistant':'Not signed in');for(const action of ['logout','switch','password'])$('ww-account-'+action).disabled=!ok;}
+ function step(data){
+  if(data.type!=='form'||typeof data.flow_id!=='string'||!/^[a-z0-9_-]+$/i.test(data.flow_id)||!data.data_schema?.length)throw {code:'unsupported'};
+  flow=data.flow_id;fields.replaceChildren();
+  const names={username:'Username',password:'Password',code:'Verification code',multi_factor_auth_module:'Verification method'};
+  for(const field of data.data_schema){const label=document.createElement('label');label.append(document.createTextNode(tr(names[field.name]||field.name)));let input;
+   if(field.type==='select'){input=document.createElement('select');for(const [value,name] of Array.isArray(field.options)?field.options:Object.entries(field.options||{}))input.add(new Option(name,value));}
+   else if(field.type==='string'){input=document.createElement('input');input.type=field.name==='password'?'password':'text';input.autocomplete=({username:'username',password:'current-password',code:'one-time-code'})[field.name]||'off';input.autocapitalize='none';input.spellcheck=false;}
+   else throw {code:'unsupported'};
+   input.name=field.name;input.required=field.required!==false;
+   if(field.name==='password'){
+    const wrap=document.createElement('span'),toggle=document.createElement('button');wrap.className='ww-password-field';toggle.type='button';toggle.className='ww-password-toggle';toggle.textContent=tr('Show');toggle.setAttribute('aria-label',tr('Show password'));toggle.setAttribute('aria-pressed','false');
+    toggle.onclick=()=>{const reveal=input.type==='password';input.type=reveal?'text':'password';toggle.textContent=tr(reveal?'Hide':'Show');toggle.setAttribute('aria-label',tr(reveal?'Hide password':'Show password'));toggle.setAttribute('aria-pressed',String(reveal));};
+    wrap.append(input,toggle);label.append(wrap);
+   }else label.append(input);
+   fields.append(label);
+  }
+  const invalid=Object.keys(data.errors||{}).length>0;say(invalid?(data.step_id==='init'?'Username or password is incorrect. Please try again.':'Verification code is incorrect or expired. Please try again.'):'Use your Home Assistant account.',invalid);submit.textContent=tr(data.step_id==='init'?'Log in':'Continue');submit.disabled=false;
+ }
+ async function start(){
+  if(working)return;submit.disabled=true;
+  if(!secure()){fields.replaceChildren();say('This address uses HTTP. Use HTTPS to enter your username and password, or continue with the current HA account.');$('ww-login-https').hidden=false;$('ww-login-retry').hidden=true;submit.hidden=true;return;}
+  working=true;say('Connecting…');
+  try{if(flow){const abandoned=flow;flow=null;await fetch('/auth/login_flow/'+encodeURIComponent(abandoned),{method:'DELETE',cache:'no-store'}).catch(()=>{});}step(await S.request('/auth/login_flow',{client_id:S.client,redirect_uri:location.origin+location.pathname,handler:['homeassistant',null]}));}
+  catch(_){flow=null;say('Could not start sign-in. Try again.');submit.textContent=tr('Try again');submit.disabled=false;}
+  finally{working=false;}
+ }
+ login.onsubmit=async e=>{e.preventDefault();if(working)return;if(!flow)return start();working=true;submit.disabled=true;const data=Object.fromEntries(new FormData(login));login.reset();fields.querySelectorAll('[name=password]').forEach(input=>{input.type='password';});fields.querySelectorAll('.ww-password-toggle').forEach(button=>{button.textContent=tr('Show');button.setAttribute('aria-label',tr('Show password'));button.setAttribute('aria-pressed','false');});say('Signing in…');
+  try{const result=await S.request('/auth/login_flow/'+encodeURIComponent(flow),{...data,client_id:S.client});if(result.type!=='create_entry'){step(result);return;}flow=null;const session=await S.request('/auth/token',{grant_type:'authorization_code',code:result.result,client_id:S.client},true);await S.enter(session);}
+  catch(_){flow=null;fields.replaceChildren();say('Sign-in could not be completed. Try again.',true);submit.textContent=tr('Try again');submit.disabled=false;}
+  finally{working=false;}
+ };
+ $('ww-login-parent').hidden=!S.canUseParent();$('ww-login-parent').onclick=()=>S.useParent();$('ww-login-https').hidden=secure();
+ $('ww-login-retry').onclick=start;
+
+ const passwordButtons=[...dialog.querySelectorAll('[data-password-toggle]')];
+ function hideDialogPasswords(){for(const button of passwordButtons){$(button.dataset.passwordToggle).type='password';button.textContent=tr('Show');button.setAttribute('aria-label',tr('Show password'));button.setAttribute('aria-pressed','false');}}
+ for(const button of passwordButtons)button.onclick=()=>{const input=$(button.dataset.passwordToggle),reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=tr(reveal?'Hide':'Show');button.setAttribute('aria-label',tr(reveal?'Hide password':'Show password'));button.setAttribute('aria-pressed',String(reveal));};
+ $('ww-password-form').addEventListener('reset',hideDialogPasswords);
+ function password(){hideDialogPasswords();identity=current()?.user?.id;$('ww-password-form').reset();$('ww-password-form').hidden=!secure();$('ww-password-secure-entry').hidden=secure();dialog.showModal();$('ww-password-status').textContent='';delete $('ww-password-status').dataset.reason;}
+ $('ww-password-secure-cancel').onclick=()=>dialog.close();
+ let passwordEntryPending=new URLSearchParams(location.search).get('ww-action')==='password';
+ function openRequestedPassword(){if(!passwordEntryPending||!secure()||!current()?.user||current().connection?.connected===false)return;passwordEntryPending=false;const url=new URL(location.href);url.searchParams.delete('ww-action');history.replaceState(null,'',url.href);switchTab('settings');password();}
+ addEventListener('ww-session-updated',openRequestedPassword);setTimeout(openRequestedPassword,0);
+ $('ww-password-cancel').onclick=()=>{if($('ww-password-submit').disabled)return;dialog.close();$('ww-password-form').reset();};
+ dialog.addEventListener('cancel',e=>{if($('ww-password-submit').disabled)e.preventDefault();else $('ww-password-form').reset();});
+
+ function checkPasswordMatch(){
+  const next=$('ww-password-new'),again=$('ww-password-repeat'),state=$('ww-password-status'),mismatch=!!next.value&&!!again.value&&next.value!==again.value;
+  again.setCustomValidity(mismatch?tr('The new passwords do not match.'):'');again.setAttribute('aria-invalid',String(mismatch));
+  if(mismatch){state.textContent=tr('The new passwords do not match.');state.dataset.reason='mismatch';}
+  else if(state.dataset.reason==='mismatch'){state.textContent='';delete state.dataset.reason;}
+  return !mismatch;
+ }
+ for(const id of ['ww-password-new','ww-password-repeat'])$(id).addEventListener('input',checkPasswordMatch);
+ $('ww-password-form').addEventListener('reset',()=>{const again=$('ww-password-repeat');again.setCustomValidity('');again.removeAttribute('aria-invalid');const state=$('ww-password-status');if(state.dataset.reason==='mismatch'){state.textContent='';delete state.dataset.reason;}});
+ $('ww-password-repeat').setAttribute('aria-describedby','ww-password-status');
+ $('ww-password-form').addEventListener('input',()=>{const state=$('ww-password-status');if(state.dataset.reason==='success'){state.textContent='';delete state.dataset.reason;}});
+
+ addEventListener('ww-language-changed',()=>{if(dialog.open)checkPasswordMatch();});
+ $('ww-password-form').onsubmit=async e=>{
+  e.preventDefault();const form=e.target,b=$('ww-password-submit'),state=$('ww-password-status');if(b.disabled)return;
+  const old=$('ww-password-current'),next=$('ww-password-new'),again=$('ww-password-repeat');
+  if(!checkPasswordMatch())return;
+  if(next.value!==again.value){state.textContent=tr('The new passwords do not match.');state.dataset.reason='mismatch';return;}
+  if(!secure()){state.textContent=tr('Open Watt Worth using your HTTPS address to change your password.');state.dataset.reason='error';return;}
+  const h=current();if(!h?.user||h.user.id!==identity||!h.connection?.connected){form.reset();dialog.close();paint();return;}
+  b.disabled=true;delete state.dataset.reason;state.textContent=tr('Changing password…');
+  try{const user=await call(h,{type:'auth/current_user'});if(user.id!==identity||current()!==h)throw {code:'session_changed'};const result=call(h,{type:'config/auth_provider/homeassistant/change_password',current_password:old.value,new_password:next.value});form.reset();await result;state.textContent=tr('Password changed successfully.');state.dataset.reason='success';}
+  catch(error){const messages={invalid_current_password:'The current password is incorrect.',credentials_not_found:'This account does not have a local Home Assistant password.',timeout:'The result was not confirmed. Check your new password before retrying.'};state.textContent=tr(messages[error?.code]||'Password change failed. Try again.');state.dataset.reason='error';}
+  finally{form.reset();b.disabled=false;}
+ };
+ let action=null,userId=null;
+ function ask(type){const h=current();if(!h?.user)return;action=type;userId=h.user.id;$('ww-account-confirm-title').textContent=tr(type==='switch'?'Switch account':'Log out');$('ww-account-confirm-text').textContent=tr('Sign out of Watt Worth and return to its login page?')+(WW_TARIFF.hasUnsavedChanges()?' '+tr('You have unsaved tariff edits. Continue and discard them?'):'');confirm.showModal();}
+ $('ww-account-cancel').onclick=()=>{action=null;confirm.close();};confirm.addEventListener('cancel',()=>action=null);
+ $('ww-account-proceed').onclick=async()=>{if(!action||current()?.user?.id!==userId){confirm.close();return;}action=null;const b=$('ww-account-proceed');b.disabled=true;try{await S.logout();}catch(_){$('ww-account-confirm-text').textContent=tr('Could not sign out. Check your connection and try again.');action='logout';}finally{b.disabled=false;}};
+ $('ww-account-logout').onclick=()=>ask('logout');$('ww-account-switch').onclick=()=>ask('switch');$('ww-account-password').onclick=password;
+ window.WW_ACCOUNT={refresh:paint};paint();setInterval(paint,3000);addEventListener('ww-session-updated',paint);addEventListener('ww-language-changed',paint);
+ if(document.documentElement.classList.contains('ww-session-locked'))start();
+})();
+
+</script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),tr=s=>window.WW_I18N?.t(s)||s,button=$('ww-night-pause-toggle'),status=$('ww-night-pause-status'),startInput=$('ww-night-pause-start'),endInput=$('ww-night-pause-end'),saveButton=$('ww-night-pause-save');
+ let saved={enabled:false,start:0,end:300,revision:0},loaded=false,busy=false,dirty=false,allowed=false,identity='',connection=null,requestId=0;
+ function hass(){if(window.WW_SESSION)return WW_SESSION.current();let w=window;for(let i=0;i<5;i++){try{const h=w.document.querySelector('home-assistant')?.hass;if(h?.callWS)return h;if(w===w.parent)break;w=w.parent;}catch(_){break;}}return null;}
+ const hours=n=>n%60===0?String(n/60):String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ function minutes(value){const text=value.trim();if(/^(?:[01]?\d|2[0-4])$/.test(text))return +text*60;if(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(text)){const [h,m]=text.split(':').map(Number);return h*60+m;}throw Error('Invalid pause times. Use hours 0–24 or HH:MM.');}
+ function collect(){const start=minutes(startInput.value),end=minutes(endInput.value);if(start>=1440||start===end)throw Error('Start and end must be different; start must be before 24.');return {start,end};}
+ const card=$('ww-night-pause-card');
+ const isAdmin=()=>hass()?.user?.is_admin===true;
+ function paint(){card.hidden=!isAdmin();const h=hass(),blocked=!isAdmin()||!loaded||busy||!allowed||!h?.user||h.connection?.connected===false;button.setAttribute('aria-checked',String(saved.enabled));button.textContent=tr(saved.enabled?'Enabled':'Disabled');button.disabled=blocked;saveButton.disabled=blocked||!dirty;startInput.disabled=endInput.disabled=blocked;$('ww-night-pause-reload').disabled=busy;}
+ function message(s){status.textContent=tr(s);}
+ function showTimes(){startInput.value=hours(saved.start);endInput.value=hours(saved.end);}
+ async function call(h,msg){let timer;try{return await Promise.race([h.callWS(msg),new Promise((_,reject)=>{timer=setTimeout(()=>reject({code:'timeout'}),15000);})]);}finally{clearTimeout(timer);}}
+ function valid(data){if(typeof data?.enabled!=='boolean'||!Number.isInteger(data.revision)||typeof data.can_control!=='boolean'||!Number.isInteger(data.start)||!Number.isInteger(data.end)||data.start<0||data.start>=1440||data.end<0||data.end>1440||data.start===data.end)throw {code:'invalid_reply'};return data;}
+ async function load(){
+  if(busy)return;const h=hass(),id=++requestId;
+  if(!isAdmin()){loaded=false;allowed=false;dirty=false;identity='';connection=null;startInput.value='';endInput.value='';paint();return;}
+  if(!h?.user||!h.callWS||h.connection?.connected===false){loaded=false;paint();message('Connect to Home Assistant to load pause settings.');return;}
+  const uid=h.user.id,conn=h.connection;identity=uid;connection=conn;
+  try{const data=valid(await call(h,{type:'kinetic_dashboard/night_pause/get'}));if(!isAdmin()||id!==requestId||hass()?.user?.id!==uid||hass()?.connection!==conn)return;saved=data;allowed=data.can_control;loaded=true;dirty=false;showTimes();paint();message(allowed?'Saved in Home Assistant. Applies only to Eco Ready.':'You can view this setting, but do not have permission to change it.');}
+  catch(error){if(id!==requestId)return;loaded=false;paint();message(error?.code==='unknown_command'?'New server code must be loaded once. Restart Home Assistant, then reload this page.':'Pause settings are unavailable. Try again.');}
+ }
+ async function save(enabled){
+  const h=hass();if(!isAdmin()||!loaded||busy||!allowed||!h?.user||h.user.id!==identity||h.connection!==connection)return;
+  let times;try{times=collect();}catch(error){message(error.message);return;}
+  const uid=identity,conn=connection;busy=true;paint();message('Saving…');
+  try{const data=valid(await call(h,{type:'kinetic_dashboard/night_pause/save',enabled,revision:saved.revision,...times}));if(hass()?.user?.id!==uid||hass()?.connection!==conn){loaded=false;return;}saved=data;allowed=data.can_control;dirty=false;showTimes();message(saved.enabled?'Pause enabled. Eco Ready stays off during the saved period. Boost Now is unaffected.':'Pause disabled. Eco Ready follows your saved tariff schedule.');}
+  catch(_){message('Could not save. Your previous setting is retained. Reload settings and try again.');}
+  finally{busy=false;paint();}
+ }
+ for(const input of [startInput,endInput])input.addEventListener('input',()=>{dirty=true;paint();});
+ button.onclick=()=>save(!saved.enabled);saveButton.onclick=()=>save(saved.enabled);
+ $('ww-night-pause-reload').onclick=()=>{if(dirty&&!confirm(tr('Discard unsaved pause times?')))return;load();};
+ window.WW_NIGHT_PAUSE={load,isBusy:()=>busy,hasUnsavedChanges:()=>isAdmin()&&dirty};
+ addEventListener('ww-session-updated',()=>{loaded=false;dirty=false;requestId++;paint();load();});addEventListener('ww-language-changed',paint);
+ paint();load();setInterval(()=>{if(!document.hidden&&!busy&&!dirty&&isAdmin())load();},30000);
+ let lastAdmin=isAdmin();setInterval(()=>{const currentAdmin=isAdmin();if(currentAdmin!==lastAdmin){lastAdmin=currentAdmin;requestId++;loaded=false;allowed=false;dirty=false;paint();load();}},1000);
+})();
+
+</script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),card=$('ww-heater-relay-card'),input=$('ww-heater-relay-input'),save=$('ww-heater-relay-save'),reload=$('ww-heater-relay-reload'),status=$('ww-heater-relay-status');
+ const temperature=$('ww-heater-temperature-input'),temperatureNote=$('ww-heater-temperature-note');
+ const isTemperature=state=>state&&(state.attributes?.device_class==='temperature'||['°C','°F','K'].includes(state.attributes?.unit_of_measurement));
+ const tr=s=>window.WW_I18N?.t(s)||s,hass=()=>window.WW_SESSION?.current();
+ const admin=()=>hass()?.user?.is_admin===true;
+ let temperatureSupported=false,loaded=false,busy=false,dirty=false,revision=0,owner='',connection=null,requestId=0;
+ function paint(){card.hidden=!admin();const blocked=!admin()||!loaded||busy||hass()?.connection?.connected===false;input.disabled=blocked;temperature.disabled=blocked||!temperatureSupported;temperatureNote.textContent=tr(temperatureSupported?'Optional. Select the heater’s temperature sensor. This setting does not change heater control.':'Temperature settings need the updated backend to load once. Restart Home Assistant to enable this field.');save.disabled=blocked||!dirty;reload.disabled=busy;}
+ function message(s){status.textContent=tr(s);}
+ function reset(){requestId++;loaded=false;dirty=false;input.value='';temperature.value='';temperatureSupported=false;$('ww-heater-temperature-options').replaceChildren();$('ww-heater-relay-options').replaceChildren();paint();}
+ function valid(data){if(!/^switch\.[a-z0-9_]+$/.test(data?.entity_id)||!Number.isInteger(data.revision)||data.revision<0)throw Error('invalid_reply');if('temperature_entity' in data&&typeof data.temperature_entity!=='string')throw Error('invalid_reply');return data;}
+ async function call(h,msg){let timer;try{return await Promise.race([h.callWS(msg),new Promise((_,reject)=>{timer=setTimeout(()=>reject({code:'timeout'}),15000);})]);}finally{clearTimeout(timer);}}
+ async function load(){
+  if(busy)return;
+  if(!admin()){reset();return;}
+  const h=hass(),uid=h.user.id,conn=h.connection,id=++requestId;
+  owner=uid;connection=conn;loaded=false;paint();
+  try{
+   const data=valid(await call(h,{type:'kinetic_dashboard/heater_relay/get'}));
+   if(id!==requestId||!admin()||hass()?.user?.id!==uid||hass()?.connection!==conn)return;
+   revision=data.revision;input.value=data.entity_id;temperatureSupported=Object.prototype.hasOwnProperty.call(data,'temperature_entity');temperature.value=data.temperature_entity||'';dirty=false;loaded=true;
+   const options=$('ww-heater-relay-options');options.replaceChildren();
+   Object.entries(h.states||{}).filter(([eid])=>/^switch\.[a-z0-9_]+$/.test(eid)).sort(([a],[b])=>a.localeCompare(b)).forEach(([eid,state])=>{const option=document.createElement('option');option.value=eid;option.label=state.attributes?.friendly_name||eid;options.append(option);});
+   const sensorOptions=$('ww-heater-temperature-options');sensorOptions.replaceChildren();Object.entries(h.states||{}).filter(([eid,state])=>/^sensor\.[a-z0-9_]+$/.test(eid)&&isTemperature(state)).sort(([a],[b])=>a.localeCompare(b)).forEach(([eid,state])=>{const option=document.createElement('option');option.value=eid;option.label=state.attributes?.friendly_name||eid;sensorOptions.append(option);});
+   message('Heater relay settings loaded.');
+  }catch(error){if(id!==requestId)return;message(error?.code==='unknown_command'?'New server code must be loaded once. Restart Home Assistant, then reload this page.':'Could not load heater relay settings. Try again.');}
+  finally{paint();}
+ }
+ save.onclick=async()=>{
+  const h=hass();if(!admin()||!loaded||busy||h.user.id!==owner||h.connection!==connection)return;
+  if(window.WW_MODE_STATUS?.isBusy?.()){message('Finish changing the heater mode before saving.');return;}
+  const target=input.value.trim();
+  if(!/^switch\.[a-z0-9_]+$/.test(target)||!['on','off'].includes(h.states?.[target]?.state)){message('Select an available switch entity.');return;}
+  const selectedTemperature=temperature.value.trim();if(temperatureSupported&&selectedTemperature&&(!/^sensor\.[a-z0-9_]+$/.test(selectedTemperature)||!isTemperature(h.states?.[selectedTemperature]))){message('Select an existing temperature sensor or leave the field empty.');return;}
+  const uid=owner,conn=connection,id=++requestId;busy=true;paint();message('Saving…');
+  try{
+   const data=valid(await call(h,{type:'kinetic_dashboard/heater_relay/save',entity_id:target,revision,...(temperatureSupported?{temperature_entity:selectedTemperature}:{})}));
+   if(id!==requestId||!admin()||hass()?.user?.id!==uid||hass()?.connection!==conn)return;
+   input.value=data.entity_id;temperature.value=data.temperature_entity||'';revision=data.revision;dirty=false;message('Heater relay saved.');
+  }catch(error){if(id===requestId)message(error?.code==='invalid_temperature_sensor'?'Select an existing temperature sensor or leave the field empty.':error?.code==='invalid_heater_relay'?'Settings changed on another device. Reload and try again.':'Could not save the heater relay. Reload settings and try again.');}
+  finally{busy=false;paint();}
+ };
+ input.addEventListener('input',()=>{dirty=true;paint();});temperature.addEventListener('input',()=>{dirty=true;paint();});
+ reload.onclick=()=>{if(dirty&&!confirm(tr('Discard unsaved heater relay edits?')))return;load();};
+ window.WW_HEATER_RELAY={load,isBusy:()=>busy,hasUnsavedChanges:()=>admin()&&dirty};
+ addEventListener('ww-session-updated',()=>{reset();load();});addEventListener('ww-language-changed',paint);
+ let previous='';setInterval(()=>{const h=hass(),identity=(h?.user?.id||'')+':'+admin();if(identity!==previous||h?.connection!==connection){previous=identity;reset();connection=h?.connection;if(admin())load();}},1000);
+ setInterval(()=>{if(admin()&&!busy&&!dirty&&!document.hidden)load();},30000);
+ paint();load();
+})();
+
+</script>
+<script>
+(()=>{
+ const card=document.getElementById('ww-kinetic-return-card');
+ function paint(){card.hidden=window.WW_SESSION?.current()?.user?.is_admin!==true;}
+ paint();addEventListener('ww-session-updated',paint);addEventListener('pageshow',paint);
+ document.addEventListener('visibilitychange',paint);setInterval(paint,1000);
+})();
+</script><script id="ww-temperature-limit-controller">
+(()=>{
+ const $=id=>document.getElementById(id),card=$('ww-temperature-limit-card'),toggle=$('ww-temperature-limit-toggle'),maximum=$('ww-temperature-limit-max'),delta=$('ww-temperature-limit-delta'),save=$('ww-temperature-limit-save'),reload=$('ww-temperature-limit-reload'),status=$('ww-temperature-limit-status');
+ const tr=s=>window.WW_I18N?.t(s)||s,hass=()=>window.WW_SESSION?.current(),admin=()=>hass()?.user?.is_admin===true;
+ let saved={enabled:false,revision:0,max_celsius:null,resume_delta:2,tripped:false,sensor_available:false,current_celsius:null},loaded=false,busy=false,dirty=false,owner='',connection=null,sequence=0;
+ function refreshReading(){
+  const h=hass(),value=$('ww-temperature-live-value');let current=null;
+  if(admin()&&loaded&&h?.connection?.connected!==false&&h?.user?.id===owner){
+   const id=saved.temperature_entity,sensor=id?h.states?.[id]:null;
+   if(sensor&&typeof sensor.state==='string'&&sensor.state.trim()!==''){
+    let n=Number(sensor.state),unit=sensor.attributes?.unit_of_measurement;
+    if(Number.isFinite(n)){
+     if(unit==='°F')n=(n-32)*5/9;else if(unit==='K')n-=273.15;else if(unit!=='°C')n=NaN;
+     if(Number.isFinite(n)&&n>=-50&&n<=150)current=n;
+    }
+   }else if(!id&&Number.isFinite(saved.current_celsius))current=saved.current_celsius;
+  }
+  value.textContent=current===null?'--':current.toFixed(1);
+ }
+ function hint(){const max=maximum.value===''?null:Number(maximum.value),difference=Number(delta.value);$('ww-temperature-limit-resume').textContent=tr(max!==null&&Number.isFinite(max)&&Number.isFinite(difference)?'Restart at '+(max-difference).toFixed(1)+' °C. Tariff and pause rules still apply.':'Set an upper temperature to see the restart threshold.');}
+ function paint(){card.hidden=!admin();const blocked=!admin()||!loaded||busy||hass()?.connection?.connected===false;maximum.disabled=delta.disabled=blocked;toggle.disabled=blocked||(!saved.enabled&&!saved.sensor_available);save.disabled=blocked||!dirty;reload.disabled=busy;toggle.setAttribute('aria-checked',String(saved.enabled));toggle.textContent=tr(saved.enabled?'Enabled':'Disabled');refreshReading();hint();}
+ function message(value){status.textContent=tr(value);}
+ function reset(){sequence++;loaded=false;dirty=false;owner='';connection=null;maximum.value='';delta.value='2';saved={enabled:false,revision:0,max_celsius:null,resume_delta:2,tripped:false,sensor_available:false,current_celsius:null};paint();}
+ function valid(data){if(typeof data?.enabled!=='boolean'||!Number.isInteger(data.revision)||data.revision<0||data.scope!=='eco_only'||typeof data.sensor_available!=='boolean'||typeof data.tripped!=='boolean'||!(data.max_celsius===null||Number.isFinite(data.max_celsius))||!Number.isFinite(data.resume_delta)||!(data.current_celsius===null||Number.isFinite(data.current_celsius)))throw Error('Invalid temperature limit response.');return data;}
+ function fill(){maximum.value=saved.max_celsius==null?'':String(saved.max_celsius);delta.value=String(saved.resume_delta);}
+ function report(){message(!saved.sensor_available?'Select a working temperature sensor in Heater control entity first.':saved.persistence_fault?'Temperature limit storage is unavailable. Eco remains off.':!saved.enabled?'Temperature limit disabled. Eco follows your saved tariffs and pause schedule.':saved.tripped?'Temperature limit reached. Eco resumes after cooling by the configured restart difference.':'Temperature limit enabled for Eco Ready only. Boost Now is unaffected.');}
+ async function call(h,msg){let timer;try{return await Promise.race([h.callWS(msg),new Promise((_,reject)=>{timer=setTimeout(()=>reject({code:'timeout'}),15000);})]);}finally{clearTimeout(timer);}}
+ async function load(){if(busy||dirty)return;if(!admin()){reset();return;}const h=hass(),uid=h.user.id,conn=h.connection,id=++sequence;owner=uid;connection=conn;try{const data=valid(await call(h,{type:'kinetic_dashboard/temperature_limit/get'}));if(id!==sequence||!admin()||hass()?.user?.id!==uid||hass()?.connection!==conn)return;saved=data;loaded=true;dirty=false;fill();report();}catch(_){if(id!==sequence)return;loaded=false;message('Temperature limit needs the updated backend to load once. Restart Home Assistant, then reload settings.');}finally{paint();}}
+ function collect(){const max=maximum.value.trim()===''?null:Number(maximum.value),difference=delta.value.trim()===''?NaN:Number(delta.value);if(max!==null&&(!Number.isFinite(max)||max<55||max>70))throw Error('Enter an upper temperature from 55 to 70 °C.');if(!Number.isFinite(difference)||difference<=0||difference>20||(max!==null&&difference>=max))throw Error('Enter a restart difference above 0 and up to 20 °C, below the upper temperature.');return {max_celsius:max,resume_delta:difference};}
+ async function persist(enabled){if(!admin()||!loaded||busy)return;const h=hass(),uid=h.user.id,conn=h.connection;if(uid!==owner||conn!==connection)return;let fields;try{fields=collect();if(enabled&&fields.max_celsius===null)throw Error('Set an upper temperature before enabling the limit.');}catch(error){message(error.message);return;}const id=++sequence;busy=true;paint();message('Saving…');try{const data=valid(await call(h,{type:'kinetic_dashboard/temperature_limit/save',enabled,revision:saved.revision,...fields}));if(id!==sequence||!admin()||hass()?.user?.id!==uid||hass()?.connection!==conn)return;saved=data;dirty=false;fill();report();}catch(_){message('Could not save temperature settings. Your previous setting is retained. Reload and try again.');}finally{busy=false;paint();}}
+ for(const el of [maximum,delta])el.addEventListener('input',()=>{dirty=true;paint();});toggle.onclick=()=>persist(!saved.enabled);save.onclick=()=>persist(saved.enabled);reload.onclick=()=>{if(dirty&&!confirm(tr('Discard unsaved temperature settings?')))return;dirty=false;load();};
+ addEventListener('ww-language-changed',()=>{paint();if(loaded&&!dirty&&!busy)report();});addEventListener('ww-session-updated',()=>{reset();load();});
+ let identity='';setInterval(()=>{const h=hass(),next=(h?.user?.id||'')+':'+admin();if(next!==identity||h?.connection!==connection){identity=next;reset();load();}},1000);setInterval(()=>{if(!document.hidden&&!busy&&!dirty)load();},30000);
+ setInterval(()=>{if(!document.hidden)refreshReading();},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshReading();});
+ window.WW_TEMPERATURE_LIMIT={load,isBusy:()=>busy,hasUnsavedChanges:()=>admin()&&dirty};paint();load();
+})();
+</script>
+</body></html>
