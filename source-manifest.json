@@ -1,0 +1,32 @@
+{
+  "source": "Installed WattWorth app 0.1.0",
+  "date": "2026-12-01",
+  "files": {
+    "wattworth_dashboard/www/index.html": "ffa98471d07bdadf32c53dd7a281d2751cf013431f161f871e9a1ce1a6200ba1",
+    "wattworth_dashboard/www/version.json": "7548c27fd67256f65d0388917934d440766cb0eb9c65d41b81e3a66acf86757e",
+    "wattworth_dashboard/www/assets/font-0ee86126fb55b4.ttf": "50357df108c5d297ec4ece76aeddf49561f3794f67af077cfc2c711b7a75b439",
+    "wattworth_dashboard/www/assets/font-43adbc7c773ef8.ttf": "076831b98043f50f829b6c91db3be4a844641f1c95bccff5c886ed87c661a852",
+    "wattworth_dashboard/www/assets/font-5f6675d606a21f.ttf": "df54dbfafba61d4911eb3dab9bba2d20531fb009f01d64dd42fa96ab862584d8",
+    "wattworth_dashboard/www/assets/font-655ecee898b68f.ttf": "3386a05f6ece969e4537de6be894170d20558e82f7d56c8c5d332972ef172160",
+    "wattworth_dashboard/www/assets/font-882a2a98964923.ttf": "093120f3aa8d3d7321c8a2c42a1d1b0718a055334ad06fce889a42eb656f29a2",
+    "wattworth_dashboard/www/assets/font-9c0e6cce7702ef.ttf": "d9e0ddb4a15a0054ad84b4ded3b4b9f354a0b7df426e21a1363d6933728da9d5",
+    "wattworth_dashboard/www/assets/font-b3c897d30d1558.ttf": "5598ed14bf1db7e055a8ea2675aa58ec721a3218667f886edf4e8ee5d390b334",
+    "wattworth_dashboard/www/assets/font-b6e77dffe97d26.ttf": "a068282e2ed9b0ffb489583f8f43558eed3d95e96574b22edf224d1c798779f0",
+    "wattworth_dashboard/www/assets/font-bb66eaff50365b.ttf": "c6cd670a94e39582f3c7a85c6c1096e1500a818694c2283e11ccf1bd482d3ffe",
+    "wattworth_dashboard/www/assets/font-bbe0fcf86dca84.ttf": "9bbe6f6532d6a8fb7f09e5b0e202814922628832951ce699090c014e37cbf1b7",
+    "wattworth_dashboard/www/assets/font-c1c656933a1f4b.ttf": "a1d92abc6b02a87faed23d98067ab1027e8e95242fd7c9978a072ea383b89d1a",
+    "wattworth_dashboard/www/assets/font-cbf4f5937e04d9.ttf": "32971ad7976930539a11c79ce91ce84092df7f25c5be716b594601842f10a7ae",
+    "wattworth_dashboard/www/assets/font-dc4fd72872de44.ttf": "336d4d1e212b2f4deb9c413e7d0058d0e7a07a23f9c828bc5b1d387f562a9c79",
+    "wattworth_dashboard/www/assets/font-f2374e6da2f0a8.ttf": "b4fc14ec283d54236fd302cdb92546f98ae0ff061ca5ee23453a02bdf4628791",
+    "wattworth_dashboard/www/assets/font-fa976fefac0021.ttf": "0bc5d1abf50fadb74c7e75ea9210ddf54ef27175e324c7d5206d59545dedb682",
+    "wattworth_dashboard/www/assets/fonts-0.css": "27f585a58e656665a7d3971ec5a47ab8f727b1ab49137247eef8a3b7eb20acc5",
+    "wattworth_dashboard/www/assets/fonts-1.css": "557c1eb328f53424af10a75b3190d9ce5d433673dd406d537d1c0d2346c2aa0e",
+    "wattworth_dashboard/www/assets/fonts-2.css": "ba6b275d63fb79ff672f6995f18521413e3ce49c84c20b2e963a0c79d78210a8",
+    "wattworth_dashboard/www/assets/image-0.png": "48d235ac3ef3ff099f4303f5838f53a8f9d5ccf637fc1ec2682c65850b09ec6e",
+    "wattworth_dashboard/www/assets/image-1.png": "b89263842350b2b9d68bf9a9bad73986cd916088ebe465c85a9fa4b951d97ae6",
+    "wattworth_dashboard/www/assets/tailwind-runtime.js": "a789ce5a73191759006b64a0c05f63afbf9aa43a86511bf798d688737429e60a",
+    "wattworth_dashboard/server.js": "cb7e591322ba7babfc3cdbf1823dc3b59bf88e661eb12469afcc5b96700fefc9",
+    "wattworth_dashboard/wattworth-app-bridge.js": "e4058b4fa1fa53555906875286c63603d2fb9a0884297fa706ab246fd0f8e84e",
+    "wattworth_dashboard/Dockerfile": "8d086a7b0d4e04f74486a83fca601e09e9ae4075d74b6a24addc40146f1ff200"
+  }
+}
