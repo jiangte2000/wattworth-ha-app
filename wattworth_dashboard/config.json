@@ -1,0 +1,29 @@
+{
+  "name": "WattWorth 热水管理",
+  "version": "0.1.1",
+  "slug": "wattworth_dashboard",
+  "description": "将现有 WattWorth 页面封装成 HA 应用，保留热水实体、自动化和费率设置。",
+  "arch": [
+    "amd64",
+    "aarch64"
+  ],
+  "startup": "application",
+  "boot": "auto",
+  "stage": "experimental",
+  "init": false,
+  "ingress": true,
+  "ingress_port": 8099,
+  "panel_icon": "mdi:water-boiler",
+  "panel_title": "WattWorth 应用",
+  "panel_admin": true,
+  "host_network": false,
+  "homeassistant_api": false,
+  "hassio_api": false,
+  "full_access": false,
+  "apparmor": true,
+  "ports": {},
+  "backup": "cold",
+  "options": {},
+  "schema": {},
+  "url": "https://github.com/jiangte2000/wattworth-ha-app"
+}
